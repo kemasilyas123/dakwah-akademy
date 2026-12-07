@@ -666,6 +666,12 @@
                         </div>
                     </div>
 
+                    <!-- Status Pengiriman Data ke Google Spreadsheet -->
+                    <div id="sheet-sync-status" class="mt-5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up text-emerald-700"></i>
+                        <span id="sheet-sync-text">Mengirim hasil nilai dan pilihan jawaban ke Google Spreadsheet...</span>
+                    </div>
+
                     <!-- Tombol Ulangi Kuis & Kembali -->
                     <div class="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
                         <button type="button" id="btn-retry-same"
@@ -756,9 +762,12 @@
     </div>
 
     <!-- =========================================================
-         JAVASCRIPT: 20 SOAL (A-E), NAVIGASI 4 HALAMAN & SUARA
+         JAVASCRIPT: 20 SOAL (A-E), NAVIGASI 4 HALAMAN, SUARA & SHEET
     ========================================================= -->
     <script>
+        // URL Google Apps Script Web App (/exec) untuk menyimpan hasil ke Google Spreadsheet
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIPKuss5gMsojYhLt58YgeSJhvN6IMKHKEtEuqSZlWCl1WFgj1M3wpqbtuq1nPx9ZxXQ/exec';
+
         // Bank 20 Soal Agama Islam & Al-Qur'an (Pilihan Ganda A - E)
         const masterQuestions = [
             {
@@ -1460,15 +1469,60 @@
             finalizeQuiz();
         });
 
+        // Mengirim nilai dan pilihan jawaban ke Google Apps Script Web App
+        async function submitResultToGoogleSheet(payload) {
+            const syncBox = document.getElementById('sheet-sync-status');
+            const syncText = document.getElementById('sheet-sync-text');
+
+            if (syncBox && syncText) {
+                syncBox.className = 'mt-5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900 flex items-center gap-2';
+                syncText.textContent = 'Mengirim hasil nilai dan pilihan jawaban ke Google Spreadsheet...';
+            }
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (syncBox && syncText) {
+                    syncBox.className = 'mt-5 px-4 py-2.5 rounded-xl bg-emerald-100/80 border border-emerald-300 text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-2';
+                    syncText.textContent = 'Hasil nilai dan pilihan jawaban telah dikirim ke Google Spreadsheet.';
+                }
+            } catch (_) {
+                if (syncBox && syncText) {
+                    syncBox.className = 'mt-5 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-semibold text-amber-950 flex items-center gap-2';
+                    syncText.textContent = 'Pengiriman ke Google Spreadsheet terkendala jaringan. Nilai Anda tetap tampil di layar.';
+                }
+            }
+        }
+
         // Menghitung Skor & Menampilkan Halaman 4
         function finalizeQuiz() {
             clearInterval(state.timerInterval);
 
+            const letters = ['A', 'B', 'C', 'D', 'E'];
             let correctCount = 0;
+            const answersDetail = [];
+
             state.questions.forEach((q, idx) => {
-                if (state.userAnswers[idx] === q.correctIndex) {
+                const chosen = state.userAnswers[idx];
+                const isCorrect = chosen === q.correctIndex;
+                if (isCorrect) {
                     correctCount++;
                 }
+
+                answersDetail.push({
+                    number: idx + 1,
+                    questionId: q.id,
+                    category: q.category,
+                    question: q.question,
+                    selected: chosen !== null ? `${letters[chosen]}. ${q.options[chosen]}` : 'Tidak dijawab',
+                    correct: `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`,
+                    isCorrect
+                });
             });
 
             const wrongCount = state.questions.length - correctCount;
@@ -1495,6 +1549,20 @@
 
             goToStep(4);
             renderReviewList('all');
+
+            submitResultToGoogleSheet({
+                title: state.selectedTitle,
+                name: state.participantName,
+                classInfo: state.participantId,
+                orderMode: state.orderMode,
+                score,
+                predicate,
+                correctCount,
+                wrongCount,
+                flaggedCount,
+                answeredCount,
+                answers: answersDetail
+            });
         }
 
         // Render Daftar Pembahasan Lengkap Tiap Soal
