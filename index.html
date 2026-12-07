@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        /* Variabel warna utama bertema hijau zamrud & emas hangat */
         :root {
             --emerald-deep: #064e3b;
             --emerald-primary: #047857;
@@ -38,14 +37,12 @@
             overflow-x: hidden;
         }
 
-        /* Gaya penulisan teks Arab Al-Qur'an dan Hadits */
         .arabic-text {
             font-family: 'Amiri', serif;
             line-height: 2.15;
             direction: rtl;
         }
 
-        /* Animasi kemunculan halaman */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -61,7 +58,6 @@
             animation: fadeInUp 0.35s ease-out forwards;
         }
 
-        /* Animasi masuk bertahap untuk kartu petunjuk */
         @keyframes guideCardEnter {
             from {
                 opacity: 0;
@@ -73,7 +69,6 @@
             }
         }
 
-        /* Animasi mengambang lembut pada ikon petunjuk */
         @keyframes floatSoft {
             0%, 100% {
                 transform: translateY(0px);
@@ -83,7 +78,6 @@
             }
         }
 
-        /* Animasi cincin denyut pada lencana/ikon utama petunjuk */
         @keyframes pulseRing {
             0% {
                 box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45);
@@ -123,7 +117,6 @@
             animation: pulseRing 2.2s infinite;
         }
 
-        /* Sorotan aktif saat kartu petunjuk sedang dibacakan suara */
         .guide-card-speaking {
             border-color: #d97706 !important;
             background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #ecfdf5 100%) !important;
@@ -131,7 +124,6 @@
             transform: translateY(-2px) scale(1.01);
         }
 
-        /* Scrollbar kustom bernuansa zamrud */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -150,9 +142,7 @@
 </head>
 <body class="flex flex-col min-h-screen">
 
-    <!-- =========================================================
-         HEADER UTAMA & STEPPER INDIKATOR 4 HALAMAN
-    ========================================================= -->
+    <!-- HEADER UTAMA & STEPPER INDIKATOR 4 HALAMAN -->
     <header class="bg-white/95 backdrop-blur-md border-b border-emerald-200/70 sticky top-0 z-40 shadow-2xs">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
             <div class="flex items-center justify-between gap-4">
@@ -170,14 +160,12 @@
                     </div>
                 </div>
 
-                <!-- Badge Peserta Aktif -->
                 <div id="header-user-info" class="hidden items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-900 flex-shrink-0">
                     <i class="fa-solid fa-user-graduate text-emerald-600"></i>
                     <span id="display-header-name" class="max-w-[140px] sm:max-w-[220px] truncate">-</span>
                 </div>
             </div>
 
-            <!-- Stepper Indikator 4 Langkah -->
             <nav aria-label="Alur 4 Halaman Kuis" class="mt-3 pt-3 border-t border-emerald-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div id="step-pill-1" class="step-pill flex items-center gap-2 px-3 py-2 rounded-xl border transition">
                     <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">1</span>
@@ -199,17 +187,12 @@
         </div>
     </header>
 
-    <!-- =========================================================
-         KONTEN UTAMA (4 HALAMAN BERTAHAP)
-    ========================================================= -->
+    <!-- KONTEN UTAMA (4 HALAMAN BERTAHAP) -->
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        <!-- =========================================================
-             HALAMAN 1: IDENTITAS PESERTA & PILIHAN JUDUL
-        ========================================================= -->
+        <!-- HALAMAN 1: IDENTITAS PESERTA & PILIHAN JUDUL -->
         <section id="welcome-screen" class="max-w-3xl mx-auto fade-in">
             <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
-                <!-- Banner Hero -->
                 <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 p-6 sm:p-8 text-white relative overflow-hidden">
                     <div class="relative z-10">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40 mb-3">
@@ -227,9 +210,7 @@
                     </div>
                 </div>
 
-                <!-- Form Identitas & Pemilih 3 Opsi Judul -->
                 <form id="start-quiz-form" class="p-6 sm:p-8 space-y-5">
-                    <!-- Kotak Pemilih 3 Opsi Judul -->
                     <div class="bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/70 border border-emerald-200/90 rounded-2xl p-4 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
@@ -307,12 +288,9 @@
             </div>
         </section>
 
-        <!-- =========================================================
-             HALAMAN 2: PETUNJUK PENGERJAAN SOAL (ANIMASI & SUARA)
-        ========================================================= -->
+        <!-- HALAMAN 2: PETUNJUK PENGERJAAN SOAL (ANIMASI & SUARA) -->
         <section id="guide-screen" class="hidden max-w-4xl mx-auto fade-in">
             <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
-                <!-- Header Halaman 2 -->
                 <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 p-6 sm:p-7 text-white">
                     <div class="flex flex-wrap items-center justify-between gap-2.5 mb-2">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40">
@@ -344,7 +322,6 @@
                             </span>
                         </div>
 
-                        <!-- Kontrol Suara Petunjuk -->
                         <div class="bg-white/95 border border-emerald-200/80 rounded-2xl p-3.5 space-y-2.5 shadow-2xs">
                             <div class="flex flex-wrap items-center justify-between gap-2.5">
                                 <div class="flex flex-wrap items-center gap-2">
@@ -378,9 +355,7 @@
                             </div>
                         </div>
 
-                        <!-- 4 Kartu Petunjuk Beranimasi -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <!-- Petunjuk 1 -->
                             <div id="guide-card-0" data-guide-index="0" class="guide-card guide-delay-1 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
                                 <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
                                     <i class="fa-solid fa-book-quran text-sm"></i>
@@ -400,7 +375,6 @@
                                 </div>
                             </div>
 
-                            <!-- Petunjuk 2 -->
                             <div id="guide-card-1" data-guide-index="1" class="guide-card guide-delay-2 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
                                 <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
                                     <i class="fa-solid fa-clock text-sm"></i>
@@ -420,7 +394,6 @@
                                 </div>
                             </div>
 
-                            <!-- Petunjuk 3 -->
                             <div id="guide-card-2" data-guide-index="2" class="guide-card guide-delay-3 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
                                 <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
                                     <i class="fa-solid fa-flag text-sm"></i>
@@ -440,7 +413,6 @@
                                 </div>
                             </div>
 
-                            <!-- Petunjuk 4 -->
                             <div id="guide-card-3" data-guide-index="3" class="guide-card guide-delay-4 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
                                 <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
                                     <i class="fa-solid fa-graduation-cap text-sm"></i>
@@ -462,7 +434,6 @@
                         </div>
                     </div>
 
-                    <!-- Tombol Kembali & Mulai Kerjakan Soal -->
                     <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                         <button type="button" id="btn-back-to-identity"
                             class="px-5 py-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2">
@@ -480,11 +451,8 @@
             </div>
         </section>
 
-        <!-- =========================================================
-             HALAMAN 3: PENGERJAAN SOAL (20 SOAL A-E & TIMER 20 MENIT)
-        ========================================================= -->
+        <!-- HALAMAN 3: PENGERJAAN SOAL (20 SOAL A-E & TIMER 20 MENIT) -->
         <section id="quiz-screen" class="hidden fade-in">
-            <!-- Bar Judul Aktif & Peserta -->
             <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 text-white rounded-2xl p-4 sm:px-6 mb-4 shadow-md flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 block">Halaman 3 dari 4 • Pengerjaan Soal</span>
@@ -495,7 +463,6 @@
                 </div>
             </div>
 
-            <!-- Bar Atas: Progress & Timer -->
             <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3 flex-grow min-w-[200px]">
                     <div class="text-xs font-bold text-slate-600 uppercase tracking-wider whitespace-nowrap">
@@ -506,16 +473,13 @@
                     </div>
                 </div>
 
-                <!-- Timer Hitung Mundur -->
                 <div id="timer-box" class="flex items-center gap-2.5 bg-amber-50 text-amber-950 border border-amber-300 px-4 py-2 rounded-xl font-bold text-sm sm:text-base shadow-2xs">
                     <i class="fa-regular fa-clock text-amber-600"></i>
                     <span id="timer-display" class="font-mono tracking-wider">20:00</span>
                 </div>
             </div>
 
-            <!-- Grid Soal & Navigasi Nomor -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Kolom Soal -->
                 <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-8">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
                         <div class="flex items-center gap-2.5 flex-wrap">
@@ -529,20 +493,16 @@
                         <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Bobot: 5 Poin</span>
                     </div>
 
-                    <!-- Kutipan Teks Arab Berharakat -->
                     <div id="arabic-container" class="hidden mb-5 bg-gradient-to-b from-emerald-50/90 to-amber-50/60 border border-emerald-200/80 rounded-2xl p-4 sm:p-6 text-center">
                         <p id="question-arabic" class="arabic-text text-2xl sm:text-3xl text-emerald-950 font-normal"></p>
                     </div>
 
-                    <!-- Pertanyaan -->
                     <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-6">
                         Memuat pertanyaan...
                     </h3>
 
-                    <!-- Pilihan Ganda A - E -->
                     <div id="options-container" class="space-y-3 mb-8"></div>
 
-                    <!-- Tombol Navigasi Soal -->
                     <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                         <button type="button" id="btn-prev"
                             class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
@@ -570,7 +530,6 @@
                     </div>
                 </div>
 
-                <!-- Kolom Grid Navigasi 20 Nomor -->
                 <aside class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-6">
                     <div class="flex items-center justify-between mb-4">
                         <h4 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
@@ -605,9 +564,7 @@
             </div>
         </section>
 
-        <!-- =========================================================
-             HALAMAN 4: NILAI SKOR & PEMBAHASAN LENGKAP
-        ========================================================= -->
+        <!-- HALAMAN 4: NILAI SKOR & PEMBAHASAN LENGKAP -->
         <section id="result-screen" class="hidden fade-in space-y-8">
             <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
                 <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 p-6 sm:p-8 text-center text-white">
@@ -621,7 +578,6 @@
 
                 <div class="p-6 sm:p-8">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                        <!-- Skor Akhir (0-100) & Predikat -->
                         <div class="md:col-span-4 flex flex-col items-center justify-center p-5 bg-gradient-to-b from-emerald-50 to-amber-50/70 rounded-2xl border border-emerald-200/80">
                             <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Nilai Skor Akhir</span>
                             <div id="final-score" class="text-5xl sm:text-6xl font-black text-emerald-900 my-1">0</div>
@@ -630,7 +586,6 @@
                             </span>
                         </div>
 
-                        <!-- Ringkasan Benar, Salah, Ragu-ragu, Terjawab -->
                         <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                             <div class="bg-emerald-50 border border-emerald-200/80 p-4 rounded-2xl text-center">
                                 <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-emerald-600 text-white flex items-center justify-center">
@@ -666,13 +621,11 @@
                         </div>
                     </div>
 
-                    <!-- Status Pengiriman Data ke Google Spreadsheet -->
                     <div id="sheet-sync-status" class="mt-5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900 flex items-center gap-2">
                         <i class="fa-solid fa-cloud-arrow-up text-emerald-700"></i>
                         <span id="sheet-sync-text">Mengirim hasil nilai dan pilihan jawaban ke Google Spreadsheet...</span>
                     </div>
 
-                    <!-- Tombol Ulangi Kuis & Kembali -->
                     <div class="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
                         <button type="button" id="btn-retry-same"
                             class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
@@ -693,7 +646,6 @@
                 </div>
             </div>
 
-            <!-- Daftar Pembahasan Lengkap Tiap Soal -->
             <div class="bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
                     <div>
@@ -715,16 +667,13 @@
 
     </main>
 
-    <!-- Footer -->
     <footer class="bg-white/90 border-t border-emerald-100 py-4 mt-8">
         <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
             <p>&copy; 2026 Media Evaluasi &amp; Pembelajaran Dakwah Akademik Islam.</p>
         </div>
     </footer>
 
-    <!-- =========================================================
-         MODAL KONFIRMASI & WAKTU HABIS (TANPA alert/confirm)
-    ========================================================= -->
+    <!-- MODAL KONFIRMASI & WAKTU HABIS -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-100 fade-in">
             <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 mx-auto">
@@ -761,14 +710,9 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         JAVASCRIPT: 20 SOAL (A-E), NAVIGASI 4 HALAMAN, SUARA & SHEET
-    ========================================================= -->
     <script>
-        // URL Google Apps Script Web App (/exec) untuk menyimpan hasil ke Google Spreadsheet
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIPKuss5gMsojYhLt58YgeSJhvN6IMKHKEtEuqSZlWCl1WFgj1M3wpqbtuq1nPx9ZxXQ/exec';
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHwvtY7gB8bTUHkJi78S53htDcDUu0VeRHQ0DM10xBbNcD5nQGmt5vNwF5tmEccQacdw/exec';
 
-        // Bank 20 Soal Agama Islam & Al-Qur'an (Pilihan Ganda A - E)
         const masterQuestions = [
             {
                 id: 1,
@@ -1072,7 +1016,6 @@
             }
         ];
 
-        // State Utama Aplikasi
         const state = {
             currentStep: 1,
             selectedTitle: "Dakwah Akademik Islam",
@@ -1088,7 +1031,6 @@
             startTime: null
         };
 
-        // Referensi Elemen DOM
         const screens = {
             1: document.getElementById('welcome-screen'),
             2: document.getElementById('guide-screen'),
@@ -1104,7 +1046,6 @@
         const headerUserInfo = document.getElementById('header-user-info');
         const displayHeaderName = document.getElementById('display-header-name');
 
-        // Memperbarui judul di seluruh bagian halaman secara langsung
         function applyTitleEverywhere(titleText) {
             state.selectedTitle = titleText;
             document.title = `Kuis Interaktif ${titleText}`;
@@ -1115,7 +1056,6 @@
             if (resultActiveTitle) resultActiveTitle.textContent = titleText;
         }
 
-        // Memperbarui tampilan stepper 4 langkah
         function updateStepper(stepNum) {
             for (let i = 1; i <= 4; i++) {
                 const pill = document.getElementById(`step-pill-${i}`);
@@ -1140,7 +1080,6 @@
             }
         }
 
-        // Berpindah antar halaman (1 s.d. 4)
         function goToStep(stepNum) {
             state.currentStep = stepNum;
             Object.keys(screens).forEach(k => screens[k].classList.add('hidden'));
@@ -1165,7 +1104,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Pemilih 3 Opsi Judul
         document.querySelectorAll('.title-opt-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const chosenTitle = btn.dataset.titleOption;
@@ -1191,7 +1129,6 @@
             });
         });
 
-        // Submit Halaman 1 -> Halaman 2 (Petunjuk)
         document.getElementById('start-quiz-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const nameVal = document.getElementById('participant-name').value.trim();
@@ -1207,12 +1144,10 @@
             goToStep(2);
         });
 
-        // Tombol Kembali ke Identitas (Halaman 2 -> Halaman 1)
         document.getElementById('btn-back-to-identity').addEventListener('click', () => {
             goToStep(1);
         });
 
-        // Tombol Mulai Kerjakan Soal (Halaman 2 -> Halaman 3)
         document.getElementById('btn-start-quiz').addEventListener('click', () => {
             const autoStop = document.getElementById('voice-auto-stop');
             if (!autoStop || autoStop.checked) {
@@ -1221,7 +1156,6 @@
             startQuizSession(state.orderMode === 'random');
         });
 
-        // Memutar ulang animasi kartu petunjuk
         function replayGuideAnimation() {
             document.querySelectorAll('.guide-card').forEach(card => {
                 card.style.animation = 'none';
@@ -1230,7 +1164,6 @@
             });
         }
 
-        // Memulai sesi pengerjaan soal
         function startQuizSession(shuffle = false) {
             const list = JSON.parse(JSON.stringify(masterQuestions));
             if (shuffle) {
@@ -1264,7 +1197,6 @@
             startTimer();
         }
 
-        // Timer Hitung Mundur 20 Menit
         function startTimer() {
             clearInterval(state.timerInterval);
             renderTimerDisplay();
@@ -1289,7 +1221,6 @@
                 `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         }
 
-        // Render Grid Navigasi 20 Nomor Soal & Progress Bar
         function renderNavGrid() {
             const grid = document.getElementById('question-nav-grid');
             grid.innerHTML = '';
@@ -1328,7 +1259,6 @@
             document.getElementById('progress-bar').style.width = `${(answeredCount / state.questions.length) * 100}%`;
         }
 
-        // Render Pertanyaan & Pilihan Ganda A - E
         function renderQuestion() {
             const q = state.questions[state.currentIndex];
             const letters = ['A', 'B', 'C', 'D', 'E'];
@@ -1377,7 +1307,6 @@
                 optionsContainer.appendChild(btn);
             });
 
-            // Status tombol Ragu-ragu
             const btnFlag = document.getElementById('btn-flag');
             const btnFlagText = document.getElementById('btn-flag-text');
             if (state.flagged[state.currentIndex]) {
@@ -1390,7 +1319,6 @@
                 btnFlagText.textContent = 'Ragu-ragu';
             }
 
-            // Tombol Sebelumnya, Selanjutnya, Selesai
             document.getElementById('btn-prev').disabled = state.currentIndex === 0;
             const btnNext = document.getElementById('btn-next');
             const btnFinishMain = document.getElementById('btn-finish-main');
@@ -1406,7 +1334,6 @@
             }
         }
 
-        // Kontrol Navigasi Soal
         document.getElementById('btn-prev').addEventListener('click', () => {
             if (state.currentIndex > 0) {
                 state.currentIndex--;
@@ -1429,7 +1356,6 @@
             renderNavGrid();
         });
 
-        // Modal Konfirmasi Kumpulkan
         function openConfirmModal() {
             const unanswered = state.userAnswers.filter(a => a === null).length;
             const flaggedCount = state.flagged.filter(Boolean).length;
@@ -1469,7 +1395,6 @@
             finalizeQuiz();
         });
 
-        // Mengirim nilai dan pilihan jawaban ke Google Apps Script Web App
         async function submitResultToGoogleSheet(payload) {
             const syncBox = document.getElementById('sheet-sync-status');
             const syncText = document.getElementById('sheet-sync-text');
@@ -1499,7 +1424,6 @@
             }
         }
 
-        // Menghitung Skor & Menampilkan Halaman 4
         function finalizeQuiz() {
             clearInterval(state.timerInterval);
 
@@ -1565,7 +1489,6 @@
             });
         }
 
-        // Render Daftar Pembahasan Lengkap Tiap Soal
         function renderReviewList(filter = 'all') {
             const container = document.getElementById('review-list');
             container.innerHTML = '';
@@ -1639,7 +1562,6 @@
             }
         }
 
-        // Filter Pembahasan
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
@@ -1652,7 +1574,6 @@
             });
         });
 
-        // Tombol Ulangi Kuis & Kembali ke Halaman 1
         document.getElementById('btn-retry-same').addEventListener('click', () => {
             stopVoiceGuide(true);
             startQuizSession(false);
@@ -1670,9 +1591,7 @@
             goToStep(1);
         });
 
-        // =========================================================
         // SUARA PETUNJUK SOAL (WEB SPEECH API - id-ID)
-        // =========================================================
         const spokenGuides = [
             "Petunjuk pertama: Kerjakan 20 soal pilihan ganda A sampai E yang mencakup Al-Qur'an, tajwid, hadits, akidah, fiqih, dan sejarah Islam. Setiap soal bernilai 5 poin dengan total skor 100 poin.",
             "Petunjuk kedua: Waktu pengerjaan kuis adalah 20 menit. Penghitung waktu berjalan otomatis dan jawaban otomatis terkumpul saat waktu habis.",
@@ -1685,7 +1604,7 @@
             typeof SpeechSynthesisUtterance !== 'undefined';
 
         const voiceCtrl = {
-            mode: 'idle', // 'idle' | 'sequence' | 'single' | 'paused'
+            mode: 'idle',
             stepIndex: null,
             voice: null,
             session: 0
@@ -1788,9 +1707,7 @@
             if (hasSpeechAPI) {
                 try {
                     window.speechSynthesis.cancel();
-                } catch (_) {
-                    // Abaikan error pembersihan antrean suara
-                }
+                } catch (_) {}
             }
 
             refreshVoiceButtons();
@@ -1916,7 +1833,6 @@
             stopVoiceGuide(true);
         });
 
-        // Inisialisasi Awal Halaman 1
         applyTitleEverywhere(state.selectedTitle);
         updateStepper(1);
         updateVoiceAvailabilityStatus();
