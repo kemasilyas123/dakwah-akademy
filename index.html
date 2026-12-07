@@ -1,122 +1,1857 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123d32">
-<title>Da'wah Akademik — Pendaftaran Lomba</title>
-<style>
-:root{--green:#123d32;--green2:#1e5a48;--gold:#d8b36a;--cream:#f7f6f0;--ink:#1d2b25;--muted:#6b7871;--line:#e2e8e1}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1050px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:23px}.brand b{display:block;color:var(--green);letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:11px}.nav span{font-size:12px;color:var(--muted)}
-main{max-width:900px;margin:38px auto;padding:0 18px 55px}.hero{background:linear-gradient(120deg,#0d3028,#205744);color:#fff;border-radius:22px;padding:34px 38px;margin-bottom:25px;position:relative;overflow:hidden}.hero:after{content:"۞";position:absolute;right:25px;top:-35px;font-size:180px;color:#ffffff0d}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-weight:800}.hero h1{font: bold clamp(30px,5vw,43px) Georgia,serif;line-height:1.12;margin:12px 0}.hero p{max-width:660px;color:#e0e9e3;margin:0;font-size:14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:27px;box-shadow:0 12px 35px #17392a0b}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:25px}.step{display:flex;align-items:center;gap:8px;color:#9aa59e;font-size:12px;font-weight:700}.step .num{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#edf1ed;color:#758178}.step.active{color:var(--green)}.step.active .num{background:var(--green);color:white}.step.done{color:var(--green2)}.step.done .num{background:#e3eee7;color:var(--green2)}
-.screen{display:none}.screen.active{display:block}.screen h2{font: bold 27px Georgia;color:var(--green);margin:0 0 5px}.intro{font-size:13px;color:var(--muted);margin:0 0 22px}.welcome-box{background:#f5f4ec;border-radius:13px;padding:20px;margin:18px 0}.welcome-box h3{margin:0 0 7px;color:var(--green);font: bold 19px Georgia}.welcome-box p{margin:0;color:#5e6d64;font-size:13px}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.feature{border:1px solid var(--line);border-radius:12px;padding:15px}.feature b{color:var(--green);display:block;margin-bottom:4px}.feature span{font-size:12px;color:var(--muted)}
-.field{margin:17px 0}.field label,.group-label{display:block;font-size:13px;font-weight:750;margin-bottom:7px;color:#263b31}.required{color:#b44}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #d8e1d9;border-radius:10px;font:inherit;font-size:14px;background:white;outline:none}.field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #1e5a4815}.hint{font-size:11px;color:var(--muted);margin-top:5px}
-.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 22px}.choice{border:1.5px solid var(--line);border-radius:13px;padding:15px;cursor:pointer;display:block;transition:.15s}.choice:hover{border-color:#9eb6a6}.choice:has(input:checked){border-color:var(--green2);background:#f1f7f2;box-shadow:0 0 0 2px #1e5a4810}.choice input{accent-color:var(--green);margin-right:7px}.choice b{display:block;color:var(--green);font-size:15px;margin:5px 0 2px}.choice small{color:var(--muted);font-size:11px}.choice-wide{grid-template-columns:repeat(3,1fr)}
-.divider{height:1px;background:var(--line);margin:23px 0}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}.btn{border:0;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer;font-size:13px}.primary{background:var(--green);color:white}.primary:hover{background:var(--green2)}.secondary{background:#edf1ed;color:var(--green)}.submit{background:var(--gold);color:#203328}.notice{background:#fff8e9;border:1px solid #f0dfba;border-radius:10px;padding:12px 14px;color:#705b32;font-size:12px;margin-top:18px}
-.summary{background:#f5f7f3;border-radius:12px;padding:16px}.summary p{margin:7px 0;font-size:13px}.summary b{color:var(--green)}.success{text-align:center;padding:22px 5px}.success .check{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#e4f1e7;color:#1c7045;font-size:30px;margin:0 auto 15px}.success h2{font-size:30px}.success p{color:var(--muted);font-size:14px;max-width:500px;margin:10px auto}
-footer{text-align:center;color:#87928b;font-size:11px;padding:22px}
-@media(max-width:600px){main{margin:20px auto}.hero{padding:27px 22px}.panel{padding:20px 16px}.steps{gap:3px}.step{font-size:10px;gap:4px;flex-direction:column;align-items:flex-start}.step .num{width:26px;height:26px}.feature-grid{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}.choice-wide{grid-template-columns:1fr}.nav span{display:none}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif Dakwah Akademik Islam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri (untuk teks Arab Al-Qur'an & Hadits berharakat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Variabel warna utama bertema hijau zamrud & emas hangat */
+        :root {
+            --emerald-deep: #064e3b;
+            --emerald-primary: #047857;
+            --emerald-bright: #059669;
+            --emerald-mint: #10b981;
+            --gold-accent: #d97706;
+            --gold-bright: #f59e0b;
+            --bg-emerald-soft: #f0fdf4;
+            --bg-gold-soft: #fefce8;
+            --ink-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--ink-dark);
+            background:
+                radial-gradient(circle at top left, rgba(16, 185, 129, 0.16), transparent 42%),
+                radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 40%),
+                linear-gradient(160deg, var(--bg-emerald-soft) 0%, #ffffff 50%, var(--bg-gold-soft) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Gaya penulisan teks Arab Al-Qur'an dan Hadits */
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.15;
+            direction: rtl;
+        }
+
+        /* Animasi kemunculan halaman */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.35s ease-out forwards;
+        }
+
+        /* Animasi masuk bertahap untuk kartu petunjuk */
+        @keyframes guideCardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Animasi mengambang lembut pada ikon petunjuk */
+        @keyframes floatSoft {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Animasi cincin denyut pada lencana/ikon utama petunjuk */
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(217, 119, 6, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+            }
+        }
+
+        .guide-card {
+            opacity: 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+            border: 1px solid #a7f3d0;
+            box-shadow: 0 8px 20px -8px rgba(4, 120, 87, 0.16);
+            animation: guideCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .guide-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 14px 26px -10px rgba(4, 120, 87, 0.24);
+            transform: translateY(-2px);
+        }
+
+        .guide-delay-1 { animation-delay: 0.08s; }
+        .guide-delay-2 { animation-delay: 0.18s; }
+        .guide-delay-3 { animation-delay: 0.28s; }
+        .guide-delay-4 { animation-delay: 0.38s; }
+
+        .float-soft {
+            animation: floatSoft 2.8s ease-in-out infinite;
+        }
+
+        .pulse-ring {
+            animation: pulseRing 2.2s infinite;
+        }
+
+        /* Sorotan aktif saat kartu petunjuk sedang dibacakan suara */
+        .guide-card-speaking {
+            border-color: #d97706 !important;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #ecfdf5 100%) !important;
+            box-shadow: 0 12px 26px -6px rgba(217, 119, 6, 0.35), 0 0 0 2px rgba(245, 158, 11, 0.5) !important;
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        /* Scrollbar kustom bernuansa zamrud */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ecfdf5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6ee7b7;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+    </style>
 </head>
-<body>
-<header><div class="nav"><a class="brand" href="#" aria-label="Da'wah Akademik"><span class="logo">۞</span><span><b>DA'WAH AKADEMIK</b><small>Ilmu · Iman · Amal</small></span></a><span>Portal Pendaftaran Lomba</span></div></header>
-<main>
-<div class="hero"><div class="eyebrow">Kompetisi Dakwah & Al-Qur'an</div><h1>Asah Hafalan, Sampaikan Kebaikan.</h1><p>Selamat datang di portal pendaftaran lomba Da'wah Akademik. Pilih cabang kompetisi, lengkapi identitas, dan daftarkan dirimu untuk menjadi bagian dari generasi Qur'ani yang berilmu dan berakhlak.</p></div>
-<div class="panel">
-<div class="steps" aria-label="Tahapan pendaftaran">
-<div class="step active" data-step="0"><span class="num">1</span><span>Beranda</span></div>
-<div class="step" data-step="1"><span class="num">2</span><span>Identitas</span></div>
-<div class="step" data-step="2"><span class="num">3</span><span>Pilihan Lomba</span></div>
-<div class="step" data-step="3"><span class="num">4</span><span>Submit</span></div>
-</div>
-<form id="registrationForm">
-<section class="screen active" data-screen="0">
-<h2>Selamat Datang!</h2><p class="intro">Kenali kegiatan Da'wah Akademik sebelum memulai pendaftaran.</p>
-<div class="welcome-box"><h3>Apa itu Da'wah Akademik?</h3><p>Da'wah Akademik adalah ruang pengembangan potensi generasi muda melalui kegiatan keislaman yang memadukan semangat dakwah, kecintaan terhadap Al-Qur'an, dan pembelajaran yang berlandaskan ilmu serta adab. Kegiatan lomba ini menjadi wadah untuk mengasah hafalan, keberanian berbicara, dan kemampuan menyampaikan pesan Islam secara santun.</p></div>
-<div class="feature-grid"><div class="feature"><b>📖 Hafalan Al-Qur'an</b><span>Kompetisi hafalan dengan pilihan kategori 1 juz, 3 juz, dan 5 juz.</span></div><div class="feature"><b>🎤 Da'i Cilik & Remaja</b><span>Kompetisi pidato dakwah untuk peserta tingkat SD, SMP, dan SMA.</span></div></div>
-<div class="notice">Pastikan data yang kamu isi benar. Pendaftaran pada halaman ini masih berupa contoh/demo dan belum tersambung ke panitia.</div>
-<div class="actions"><span></span><button type="button" class="btn primary" onclick="go(1)">Mulai Pendaftaran →</button></div>
-</section>
-<section class="screen" data-screen="1">
-<h2>Identitas Peserta</h2><p class="intro">Isi nama lengkap dan domisili sesuai data peserta.</p>
-<div class="field"><label for="name">Nama lengkap <span class="required">*</span></label><input id="name" name="name" required autocomplete="name" placeholder="Masukkan nama lengkap"></div><div class="field">
-  <label for="phone">Nomor HP / WhatsApp <span class="required">*</span></label>
-  <input id="phone" name="phone" type="tel" required
-  autocomplete="tel" placeholder="Contoh: 081234567890">
-</div>
-<section class="screen" data-screen="2">
-<h2>Pilih Cabang Lomba</h2><p class="intro">Pilih salah satu cabang lomba yang ingin kamu ikuti.</p>
-<div class="group-label">Cabang kompetisi <span class="required">*</span></div>
-<div class="choice-grid" style="grid-template-columns:1fr 1fr">
-<label class="choice"><input type="radio" name="branch" value="Hafalan Al-Qur'an" onchange="toggleBranch()"><b>📖 Hafalan Al-Qur'an</b><small>Uji kemampuan hafalan Al-Qur'an.</small></label>
-<label class="choice"><input type="radio" name="branch" value="Da'i" onchange="toggleBranch()"><b>🎤 Lomba Da'i</b><small>Uji kemampuan menyampaikan dakwah.</small></label>
-</div>
-<div id="hafalanOptions" hidden><div class="divider"></div><div class="group-label">Kategori hafalan <span class="required">*</span></div><div class="choice-grid">
-<label class="choice"><input type="radio" name="hafalan" value="1 Juz"><b>1 Juz</b><small>Kategori hafalan 1 juz</small></label>
-<label class="choice"><input type="radio" name="hafalan" value="3 Juz"><b>3 Juz</b><small>Kategori hafalan 3 juz</small></label>
-<label class="choice"><input type="radio" name="hafalan" value="5 Juz"><b>5 Juz</b><small>Kategori hafalan 5 juz</small></label>
-</div></div>
-<div id="daiOptions" hidden><div class="divider"></div><div class="group-label">Tingkat pendidikan <span class="required">*</span></div><div class="choice-grid choice-wide">
-<label class="choice"><input type="radio" name="level" value="SD"><b>SD</b><small>Tingkat Sekolah Dasar</small></label>
-<label class="choice"><input type="radio" name="level" value="SMP"><b>SMP</b><small>Tingkat Sekolah Menengah Pertama</small></label>
-<label class="choice"><input type="radio" name="level" value="SMA"><b>SMA</b><small>Tingkat Sekolah Menengah Atas</small></label>
-</div></div>
-<div class="actions"><button type="button" class="btn secondary" onclick="go(1)">← Kembali</button><button type="button" class="btn primary" onclick="validateCompetition()">Lanjut →</button></div>
-</section>
-<section class="screen" data-screen="3">
-<h2>Periksa & Kirim Pendaftaran</h2><p class="intro">Pastikan seluruh informasi sudah benar sebelum mengirim.</p>
-<div class="summary" id="summary"></div>
-<label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;margin-top:17px"><input type="checkbox" id="agreement" required style="accent-color:#123d32;margin-top:3px"> Saya menyatakan bahwa data yang saya isi benar dan bersedia mengikuti ketentuan lomba dari panitia.</label>
-<div class="notice">Tombol kirim pada demo ini hanya menampilkan konfirmasi di browser. Untuk menerima pendaftaran sungguhan, website perlu dihubungkan ke Google Sheets, database, atau sistem panitia.</div>
-<div class="actions"><button type="button" class="btn secondary" onclick="go(2)">← Kembali</button><button type="submit" class="btn submit">Kirim Pendaftaran ✓</button></div>
-</section>
-<section class="screen" data-screen="4"><div class="success"><div class="check">✓</div><h2>Pendaftaran Tercatat!</h2><p>Terima kasih telah mendaftar di kegiatan Da'wah Akademik. Ini adalah simulasi tampilan berhasil. Data belum dikirim atau disimpan ke server.</p><button type="button" class="btn primary" onclick="location.reload()">Kembali ke Beranda</button></div></section>
-</form>
-</div></main>
-<footer>© 2026 Da'wah Akademik · Ilmu, Iman, Amal</footer>
-<script>
-let current=0;
-function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',Number(x.dataset.screen)===n));document.querySelectorAll('.step').forEach((x,i)=>{x.classList.toggle('active',i===n);x.classList.toggle('done',i<n)});current=n;window.scrollTo({top:0,behavior:'smooth'});if(n===3)buildSummary()}
-function validateIdentity(){const name=document.getElementById('name'),dom=document.getElementById('domicile');if(!name.reportValidity())return;if(!dom.reportValidity())return;go(2)}
-function toggleBranch(){const b=document.querySelector('input[name="branch"]:checked')?.value;document.getElementById('hafalanOptions').hidden=b!=="Hafalan Al-Qur'an";document.getElementById('daiOptions').hidden=b!=="Da'i";document.querySelectorAll('input[name="hafalan"],input[name="level"]').forEach(x=>x.checked=false)}
-function validateCompetition(){const b=document.querySelector('input[name="branch"]:checked');if(!b){alert('Silakan pilih cabang kompetisi terlebih dahulu.');return}if(b.value==="Hafalan Al-Qur'an"&&!document.querySelector('input[name="hafalan"]:checked')){alert('Silakan pilih kategori hafalan: 1, 3, atau 5 juz.');return}if(b.value==="Da'i"&&!document.querySelector('input[name="level"]:checked')){alert('Silakan pilih tingkat SD, SMP, atau SMA.');return}go(3)}
-function buildSummary(){const name=document.getElementById('name').value,dom=document.getElementById('domicile').value,b=document.querySelector('input[name="branch"]:checked')?.value;const detail=b==="Hafalan Al-Qur'an"?document.querySelector('input[name="hafalan"]:checked')?.value:document.querySelector('input[name="level"]:checked')?.value;document.getElementById('summary').innerHTML=`<p><b>Nama peserta:</b> ${escapeHtml(name)}</p><p><b>Domisili:</b> ${escapeHtml(dom)}</p><p><b>Cabang lomba:</b> ${escapeHtml(b||'')}</p><p><b>Kategori:</b> ${escapeHtml(detail||'')}</p>`}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('registrationForm').addEventListener('submit', async e => {
-  e.preventDefault();
+<body class="flex flex-col min-h-screen">
 
-  if (!document.getElementById('agreement').checked) {
-    alert('Mohon centang persetujuan terlebih dahulu.');
-    return;
-  }
+    <!-- =========================================================
+         HEADER UTAMA & STEPPER INDIKATOR 4 HALAMAN
+    ========================================================= -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-emerald-200/70 sticky top-0 z-40 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-amber-500 flex items-center justify-center text-white shadow-md flex-shrink-0">
+                        <i class="fa-solid fa-mosque text-base sm:text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p id="header-main-title" class="text-sm sm:text-lg font-extrabold text-emerald-950 tracking-tight truncate">
+                            Dakwah Akademik Islam
+                        </p>
+                        <p class="text-[11px] sm:text-xs text-emerald-700 font-medium truncate">
+                            Al-Qur'an, Tajwid, Hadits, Aqidah, Fiqih &amp; Sejarah Islam
+                        </p>
+                    </div>
+                </div>
 
-  const form = e.target;
-  const branch = form.querySelector('[name="branch"]:checked')?.value || '';
-  const hafalan = form.querySelector('[name="hafalan"]:checked')?.value || '';
-  const level = form.querySelector('[name="level"]:checked')?.value || '';
+                <!-- Badge Peserta Aktif -->
+                <div id="header-user-info" class="hidden items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-900 flex-shrink-0">
+                    <i class="fa-solid fa-user-graduate text-emerald-600"></i>
+                    <span id="display-header-name" class="max-w-[140px] sm:max-w-[220px] truncate">-</span>
+                </div>
+            </div>
 
-  const data = {
-    name: form.querySelector('[name="name"]').value,
-    domicile: form.querySelector('[name="domicile"]').value,
-    branch: branch,
-    category: branch === "Hafalan Al-Qur'an" ? hafalan : level
-  };
+            <!-- Stepper Indikator 4 Langkah -->
+            <nav aria-label="Alur 4 Halaman Kuis" class="mt-3 pt-3 border-t border-emerald-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div id="step-pill-1" class="step-pill flex items-center gap-2 px-3 py-2 rounded-xl border transition">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">1</span>
+                    <span class="truncate">Identitas</span>
+                </div>
+                <div id="step-pill-2" class="step-pill flex items-center gap-2 px-3 py-2 rounded-xl border transition">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">2</span>
+                    <span class="truncate">Petunjuk</span>
+                </div>
+                <div id="step-pill-3" class="step-pill flex items-center gap-2 px-3 py-2 rounded-xl border transition">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">3</span>
+                    <span class="truncate">Soal (20)</span>
+                </div>
+                <div id="step-pill-4" class="step-pill flex items-center gap-2 px-3 py-2 rounded-xl border transition">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">4</span>
+                    <span class="truncate">Nilai &amp; Pembahasan</span>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGcDLYZKFsjpjwFBFU5M-EEooKa2dlPe9mzJS3J85PYMDncmiOA9Nj0WhK4jPTf3cpLQ/exec';
+    <!-- =========================================================
+         KONTEN UTAMA (4 HALAMAN BERTAHAP)
+    ========================================================= -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-  try {
-    await fetch(SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: JSON.stringify(data)
-    });
+        <!-- =========================================================
+             HALAMAN 1: IDENTITAS PESERTA & PILIHAN JUDUL
+        ========================================================= -->
+        <section id="welcome-screen" class="max-w-3xl mx-auto fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
+                <!-- Banner Hero -->
+                <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 p-6 sm:p-8 text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40 mb-3">
+                            <i class="fa-solid fa-star-and-crescent"></i> Halaman 1 dari 4 • Identitas Peserta
+                        </span>
+                        <p class="arabic-text text-xl sm:text-2xl text-amber-300 mb-1">
+                            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+                        </p>
+                        <h1 id="hero-main-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                            Dakwah Akademik Islam
+                        </h1>
+                        <p class="mt-2.5 text-emerald-50 text-xs sm:text-base leading-relaxed max-w-2xl">
+                            Lengkapi identitas peserta dan pilih opsi judul yang diinginkan sebelum membuka halaman petunjuk pengerjaan soal.
+                        </p>
+                    </div>
+                </div>
 
-    go(4);
-  } catch (error) {
-    alert('Pendaftaran gagal dikirim. Silakan coba lagi.');
-  }
-});
-</script>
-</body></html>
+                <!-- Form Identitas & Pemilih 3 Opsi Judul -->
+                <form id="start-quiz-form" class="p-6 sm:p-8 space-y-5">
+                    <!-- Kotak Pemilih 3 Opsi Judul -->
+                    <div class="bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/70 border border-emerald-200/90 rounded-2xl p-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-heading text-amber-600"></i>
+                                Pilih Opsi Judul Kuis (3 Pilihan)
+                            </span>
+                            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">
+                                Langsung Diperbarui
+                            </span>
+                        </div>
+                        <div id="title-options-group" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <button type="button" data-title-option="Dakwah Akademik Islam"
+                                class="title-opt-btn active text-left px-3 py-2.5 rounded-xl border text-xs font-bold transition bg-emerald-700 text-white border-emerald-700 shadow-sm">
+                                <span class="block text-[10px] uppercase tracking-wider opacity-85 mb-0.5">Opsi 1</span>
+                                Dakwah Akademik Islam
+                            </button>
+                            <button type="button" data-title-option="Dakwah Akademik Al-Qur'an & Islam"
+                                class="title-opt-btn text-left px-3 py-2.5 rounded-xl border text-xs font-bold transition bg-white text-slate-700 border-slate-200 hover:border-emerald-400">
+                                <span class="block text-[10px] uppercase tracking-wider text-emerald-700 mb-0.5">Opsi 2</span>
+                                Dakwah Akademik Al-Qur'an &amp; Islam
+                            </button>
+                            <button type="button" data-title-option="Evaluasi Dakwah Akademik Agama Islam"
+                                class="title-opt-btn text-left px-3 py-2.5 rounded-xl border text-xs font-bold transition bg-white text-slate-700 border-slate-200 hover:border-emerald-400">
+                                <span class="block text-[10px] uppercase tracking-wider text-emerald-700 mb-0.5">Opsi 3</span>
+                                Evaluasi Dakwah Akademik Agama Islam
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="participant-name" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                Nama Lengkap <span class="text-rose-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-700">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                <input type="text" id="participant-name" required placeholder="Masukkan nama lengkap Anda"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-sm bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="participant-id" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                NIM / Kelas <span class="text-slate-400 font-normal">(Opsional)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-600">
+                                    <i class="fa-regular fa-id-card"></i>
+                                </span>
+                                <input type="text" id="participant-id" placeholder="Contoh: KPI-4A / 230101"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-sm bg-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="quiz-order" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            Mode Urutan Soal
+                        </label>
+                        <select id="quiz-order"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-sm bg-white">
+                            <option value="sequential">Berurutan (Nomor 1 s.d. 20)</option>
+                            <option value="random">Acak (Urutan soal acak setiap sesi)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-emerald-700 hover:from-emerald-800 hover:to-emerald-800 text-white font-bold text-base shadow-lg shadow-emerald-700/25 hover:shadow-emerald-700/40 transform active:scale-[0.99] transition flex items-center justify-center gap-2.5">
+                        <span>Lanjut ke Petunjuk Pengerjaan</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 2: PETUNJUK PENGERJAAN SOAL (ANIMASI & SUARA)
+        ========================================================= -->
+        <section id="guide-screen" class="hidden max-w-4xl mx-auto fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
+                <!-- Header Halaman 2 -->
+                <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 p-6 sm:p-7 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40">
+                            <i class="fa-solid fa-compass"></i> Halaman 2 dari 4 • Petunjuk Pengerjaan Soal
+                        </span>
+                        <span id="guide-participant-badge" class="text-xs font-semibold text-emerald-100 bg-emerald-950/50 border border-emerald-600/60 px-3 py-1 rounded-full">
+                            Peserta: -
+                        </span>
+                    </div>
+                    <h2 id="guide-main-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Dakwah Akademik Islam
+                    </h2>
+                    <p class="text-emerald-50 text-xs sm:text-sm mt-1">
+                        Perhatikan petunjuk pengerjaan beranimasi di bawah ini dan dengarkan panduan suara sebelum memulai kuis.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-5">
+                    <div class="bg-gradient-to-br from-amber-50/90 via-emerald-50/60 to-amber-50/80 border border-amber-200/90 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="font-extrabold flex items-center gap-2.5 text-amber-950 text-sm sm:text-base">
+                                <span class="w-8 h-8 rounded-xl bg-amber-400/30 text-amber-700 flex items-center justify-center pulse-ring">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </span>
+                                <span>Petunjuk Pengerjaan Soal</span>
+                            </div>
+                            <span class="text-[11px] font-bold text-amber-900 bg-amber-200/75 px-3 py-1 rounded-full">
+                                Animasi &amp; Suara Petunjuk (id-ID)
+                            </span>
+                        </div>
+
+                        <!-- Kontrol Suara Petunjuk -->
+                        <div class="bg-white/95 border border-emerald-200/80 rounded-2xl p-3.5 space-y-2.5 shadow-2xs">
+                            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="btn-voice-play"
+                                        class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                        <span>Putar Suara Petunjuk</span>
+                                    </button>
+                                    <button type="button" id="btn-voice-pause" disabled
+                                        class="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                                        <i class="fa-solid fa-pause" id="icon-voice-pause"></i>
+                                        <span id="text-voice-pause">Jeda</span>
+                                    </button>
+                                    <button type="button" id="btn-voice-stop" disabled
+                                        class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 font-bold text-xs transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                                        <i class="fa-solid fa-stop"></i>
+                                        <span>Hentikan</span>
+                                    </button>
+                                </div>
+
+                                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                                    <input type="checkbox" id="voice-auto-stop" checked
+                                        class="rounded border-emerald-400 text-emerald-700 focus:ring-emerald-500">
+                                    <span>Hentikan otomatis saat mulai</span>
+                                </label>
+                            </div>
+
+                            <div id="voice-status-bar" class="flex items-center gap-2 text-xs text-emerald-900 bg-emerald-50/80 border border-emerald-100 rounded-xl px-3 py-2">
+                                <i class="fa-solid fa-circle-info text-emerald-600 flex-shrink-0"></i>
+                                <span id="voice-status-text">Menyiapkan fitur suara petunjuk...</span>
+                            </div>
+                        </div>
+
+                        <!-- 4 Kartu Petunjuk Beranimasi -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Petunjuk 1 -->
+                            <div id="guide-card-0" data-guide-index="0" class="guide-card guide-delay-1 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
+                                    <i class="fa-solid fa-book-quran text-sm"></i>
+                                </span>
+                                <div class="flex-grow min-w-0">
+                                    <div class="flex items-center justify-between gap-1 mb-1">
+                                        <span class="text-xs font-extrabold text-emerald-800">Petunjuk 1 • Materi &amp; Bobot</span>
+                                        <button type="button" data-speak-index="0" title="Dengarkan Petunjuk 1"
+                                            class="speak-single-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center gap-1">
+                                            <i class="fa-solid fa-ear-listen"></i>
+                                            <span>Dengar</span>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        Kerjakan <strong>20 soal pilihan ganda (A–E)</strong> mencakup Al-Qur'an, tajwid, hadits, akidah, fiqih, dan sejarah Islam (<strong>5 poin</strong>/soal, total <strong>100 poin</strong>).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Petunjuk 2 -->
+                            <div id="guide-card-1" data-guide-index="1" class="guide-card guide-delay-2 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
+                                <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
+                                    <i class="fa-solid fa-clock text-sm"></i>
+                                </span>
+                                <div class="flex-grow min-w-0">
+                                    <div class="flex items-center justify-between gap-1 mb-1">
+                                        <span class="text-xs font-extrabold text-amber-800">Petunjuk 2 • Waktu 20 Menit</span>
+                                        <button type="button" data-speak-index="1" title="Dengarkan Petunjuk 2"
+                                            class="speak-single-btn px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1">
+                                            <i class="fa-solid fa-ear-listen"></i>
+                                            <span>Dengar</span>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        Waktu pengerjaan <strong>20 menit</strong>. Timer hitung mundur berjalan otomatis dan jawaban otomatis terkumpul saat waktu habis.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Petunjuk 3 -->
+                            <div id="guide-card-2" data-guide-index="2" class="guide-card guide-delay-3 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
+                                    <i class="fa-solid fa-flag text-sm"></i>
+                                </span>
+                                <div class="flex-grow min-w-0">
+                                    <div class="flex items-center justify-between gap-1 mb-1">
+                                        <span class="text-xs font-extrabold text-emerald-800">Petunjuk 3 • Ragu-ragu &amp; Navigasi</span>
+                                        <button type="button" data-speak-index="2" title="Dengarkan Petunjuk 3"
+                                            class="speak-single-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center gap-1">
+                                            <i class="fa-solid fa-ear-listen"></i>
+                                            <span>Dengar</span>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        Manfaatkan tombol <strong>Ragu-ragu</strong> serta grid navigasi 20 nomor soal untuk berpindah atau meninjau ulang jawaban kapan saja.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Petunjuk 4 -->
+                            <div id="guide-card-3" data-guide-index="3" class="guide-card guide-delay-4 rounded-2xl p-4 flex items-start gap-3 transition-all duration-200">
+                                <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5 float-soft">
+                                    <i class="fa-solid fa-graduation-cap text-sm"></i>
+                                </span>
+                                <div class="flex-grow min-w-0">
+                                    <div class="flex items-center justify-between gap-1 mb-1">
+                                        <span class="text-xs font-extrabold text-amber-800">Petunjuk 4 • Skor &amp; Pembahasan</span>
+                                        <button type="button" data-speak-index="3" title="Dengarkan Petunjuk 4"
+                                            class="speak-single-btn px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1">
+                                            <i class="fa-solid fa-ear-listen"></i>
+                                            <span>Dengar</span>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        Setelah kuis selesai, Anda memperoleh <strong>nilai skor (0–100)</strong>, predikat Islami, serta <strong>pembahasan lengkap</strong> per soal.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Kembali & Mulai Kerjakan Soal -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <button type="button" id="btn-back-to-identity"
+                            class="px-5 py-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Kembali ke Identitas</span>
+                        </button>
+
+                        <button type="button" id="btn-start-quiz"
+                            class="flex-grow sm:flex-initial px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 hover:from-emerald-800 hover:to-amber-700 text-white font-bold text-base shadow-lg shadow-emerald-700/25 hover:shadow-emerald-700/40 transform active:scale-[0.99] transition flex items-center justify-center gap-2.5">
+                            <span>Mulai Kerjakan Soal</span>
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 3: PENGERJAAN SOAL (20 SOAL A-E & TIMER 20 MENIT)
+        ========================================================= -->
+        <section id="quiz-screen" class="hidden fade-in">
+            <!-- Bar Judul Aktif & Peserta -->
+            <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 text-white rounded-2xl p-4 sm:px-6 mb-4 shadow-md flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 block">Halaman 3 dari 4 • Pengerjaan Soal</span>
+                    <h2 id="quiz-active-title" class="text-base sm:text-lg font-extrabold">Dakwah Akademik Islam</h2>
+                </div>
+                <div class="text-xs sm:text-sm text-emerald-50 font-semibold bg-emerald-950/45 border border-emerald-600/60 px-3 py-1.5 rounded-xl">
+                    Peserta: <span id="quiz-participant-label" class="text-amber-200 font-bold">-</span>
+                </div>
+            </div>
+
+            <!-- Bar Atas: Progress & Timer -->
+            <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 flex-grow min-w-[200px]">
+                    <div class="text-xs font-bold text-slate-600 uppercase tracking-wider whitespace-nowrap">
+                        Terjawab: <span id="answered-count" class="text-emerald-700 font-extrabold">0</span>/20
+                    </div>
+                    <div class="w-full bg-emerald-50 h-3 rounded-full overflow-hidden border border-emerald-100">
+                        <div id="progress-bar" class="bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Timer Hitung Mundur -->
+                <div id="timer-box" class="flex items-center gap-2.5 bg-amber-50 text-amber-950 border border-amber-300 px-4 py-2 rounded-xl font-bold text-sm sm:text-base shadow-2xs">
+                    <i class="fa-regular fa-clock text-amber-600"></i>
+                    <span id="timer-display" class="font-mono tracking-wider">20:00</span>
+                </div>
+            </div>
+
+            <!-- Grid Soal & Navigasi Nomor -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolom Soal -->
+                <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-8">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="bg-emerald-800 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg">
+                                Soal No. <span id="current-question-num">1</span>
+                            </span>
+                            <span id="question-category" class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-lg">
+                                Al-Qur'an
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Bobot: 5 Poin</span>
+                    </div>
+
+                    <!-- Kutipan Teks Arab Berharakat -->
+                    <div id="arabic-container" class="hidden mb-5 bg-gradient-to-b from-emerald-50/90 to-amber-50/60 border border-emerald-200/80 rounded-2xl p-4 sm:p-6 text-center">
+                        <p id="question-arabic" class="arabic-text text-2xl sm:text-3xl text-emerald-950 font-normal"></p>
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-6">
+                        Memuat pertanyaan...
+                    </h3>
+
+                    <!-- Pilihan Ganda A - E -->
+                    <div id="options-container" class="space-y-3 mb-8"></div>
+
+                    <!-- Tombol Navigasi Soal -->
+                    <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" id="btn-prev"
+                            class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button type="button" id="btn-flag"
+                            class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 font-bold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-flag"></i>
+                            <span id="btn-flag-text">Ragu-ragu</span>
+                        </button>
+
+                        <button type="button" id="btn-next"
+                            class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                            <span>Selanjutnya</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <button type="button" id="btn-finish-main"
+                            class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-sm shadow-md transition items-center gap-2">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Selesai &amp; Lihat Nilai</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Grid Navigasi 20 Nomor -->
+                <aside class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-grid-2 text-emerald-700"></i> Navigasi 20 Soal
+                        </h4>
+                        <span class="text-xs text-slate-500">Klik nomor</span>
+                    </div>
+
+                    <div id="question-nav-grid" class="grid grid-cols-5 gap-2 mb-5"></div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 mb-5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span> Terjawab
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Ragu-ragu
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded border-2 border-emerald-700 bg-white inline-block"></span> Aktif
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Kosong
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-submit-sidebar"
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-800 to-emerald-700 hover:from-emerald-900 hover:to-emerald-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-amber-300"></i>
+                        <span>Kumpulkan Jawaban</span>
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 4: NILAI SKOR & PEMBAHASAN LENGKAP
+        ========================================================= -->
+        <section id="result-screen" class="hidden fade-in space-y-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-800 p-6 sm:p-8 text-center text-white">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40 mb-2">
+                        Halaman 4 dari 4 • Nilai Skor &amp; Pembahasan
+                    </span>
+                    <p class="arabic-text text-2xl text-amber-300 mb-1">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+                    <h2 id="result-active-title" class="text-2xl sm:text-3xl font-extrabold">Dakwah Akademik Islam</h2>
+                    <p id="result-participant-meta" class="text-emerald-100 text-sm mt-1">Peserta: -</p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <!-- Skor Akhir (0-100) & Predikat -->
+                        <div class="md:col-span-4 flex flex-col items-center justify-center p-5 bg-gradient-to-b from-emerald-50 to-amber-50/70 rounded-2xl border border-emerald-200/80">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Nilai Skor Akhir</span>
+                            <div id="final-score" class="text-5xl sm:text-6xl font-black text-emerald-900 my-1">0</div>
+                            <span id="score-predicate" class="mt-2 px-4 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-400 text-emerald-950 shadow-2xs text-center">
+                                Mumtaz
+                            </span>
+                        </div>
+
+                        <!-- Ringkasan Benar, Salah, Ragu-ragu, Terjawab -->
+                        <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                            <div class="bg-emerald-50 border border-emerald-200/80 p-4 rounded-2xl text-center">
+                                <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div id="stat-correct" class="text-2xl font-extrabold text-emerald-800">0</div>
+                                <div class="text-xs font-semibold text-emerald-700">Benar</div>
+                            </div>
+
+                            <div class="bg-rose-50 border border-rose-200/80 p-4 rounded-2xl text-center">
+                                <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-rose-600 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </div>
+                                <div id="stat-wrong" class="text-2xl font-extrabold text-rose-800">0</div>
+                                <div class="text-xs font-semibold text-rose-700">Salah</div>
+                            </div>
+
+                            <div class="bg-amber-50 border border-amber-200/80 p-4 rounded-2xl text-center">
+                                <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-amber-500 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-flag"></i>
+                                </div>
+                                <div id="stat-flagged" class="text-2xl font-extrabold text-amber-800">0</div>
+                                <div class="text-xs font-semibold text-amber-700">Ragu-ragu</div>
+                            </div>
+
+                            <div class="bg-emerald-50/70 border border-emerald-200/80 p-4 rounded-2xl text-center">
+                                <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-emerald-800 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </div>
+                                <div id="stat-answered" class="text-2xl font-extrabold text-emerald-900">0/20</div>
+                                <div class="text-xs font-semibold text-emerald-800">Terjawab</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Ulangi Kuis & Kembali -->
+                    <div class="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" id="btn-retry-same"
+                            class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Ulangi Kuis</span>
+                        </button>
+                        <button type="button" id="btn-retry-shuffle"
+                            class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-sm shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>Ulangi &amp; Acak Soal</span>
+                        </button>
+                        <button type="button" id="btn-home"
+                            class="px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Kembali ke Halaman 1</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Pembahasan Lengkap Tiap Soal -->
+            <div class="bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-emerald-700"></i> Pembahasan Lengkap Tiap Soal
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Tinjau kembali jawaban Anda, kunci jawaban, dan penjelasan dalil.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white transition">Semua (20)</button>
+                        <button type="button" data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Benar</button>
+                        <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Salah</button>
+                    </div>
+                </div>
+
+                <div id="review-list" class="space-y-5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/90 border-t border-emerald-100 py-4 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            <p>&copy; 2026 Media Evaluasi &amp; Pembelajaran Dakwah Akademik Islam.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL KONFIRMASI & WAKTU HABIS (TANPA alert/confirm)
+    ========================================================= -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-100 fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 mx-auto">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-center text-slate-800 mb-2">Kumpulkan Jawaban Sekarang?</h3>
+            <p id="modal-summary-text" class="text-sm text-center text-slate-600 mb-6"></p>
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="btn-cancel-submit"
+                    class="py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                    Periksa Lagi
+                </button>
+                <button type="button" id="btn-confirm-submit"
+                    class="py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="timeout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-100 text-center fade-in">
+            <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4 mx-auto">
+                <i class="fa-solid fa-hourglass-end"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-800 mb-2">Waktu 20 Menit Telah Habis!</h3>
+            <p class="text-sm text-slate-600 mb-6">
+                Jawaban Anda telah otomatis dikumpulkan untuk menghitung nilai skor dan pembahasan.
+            </p>
+            <button type="button" id="btn-timeout-ok"
+                class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+                Lihat Nilai &amp; Pembahasan
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: 20 SOAL (A-E), NAVIGASI 4 HALAMAN & SUARA
+    ========================================================= -->
+    <script>
+        // Bank 20 Soal Agama Islam & Al-Qur'an (Pilihan Ganda A - E)
+        const masterQuestions = [
+            {
+                id: 1,
+                category: "Al-Qur'an & Tafsir",
+                arabic: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+                question: "Potongan ayat di atas merupakan wahyu pertama yang diturunkan Allah SWT kepada Nabi Muhammad SAW di Gua Hira. Ayat tersebut terdapat pada...",
+                options: [
+                    "QS. Al-Muddatstsir ayat 1",
+                    "QS. Al-'Alaq ayat 1",
+                    "QS. Al-Fatihah ayat 1",
+                    "QS. Al-Muzzammil ayat 1",
+                    "QS. Al-Qalam ayat 1"
+                ],
+                correctIndex: 1,
+                explanation: "Wahyu pertama yang turun kepada Rasulullah SAW adalah QS. Al-'Alaq ayat 1-5 yang diawali perintah 'Iqra' (Bacalah) dengan menyebut nama Tuhan yang menciptakan."
+            },
+            {
+                id: 2,
+                category: "Ayat Al-Qur'an",
+                arabic: "وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ",
+                question: "Kandungan utama ayat QS. Adz-Dzariyat ayat 56 di atas menjelaskan tentang...",
+                options: [
+                    "Kewajiban mencari nafkah yang halal",
+                    "Tujuan utama penciptaan jin dan manusia yaitu beribadah kepada Allah SWT",
+                    "Larangan berbuat kerusakan di muka bumi",
+                    "Perintah menuntut ilmu sejak buaian",
+                    "Keutamaan menyambung tali silaturahmi"
+                ],
+                correctIndex: 1,
+                explanation: "QS. Adz-Dzariyat ayat 56 menegaskan bahwa tujuan penciptaan jin dan manusia adalah untuk beribadah dan mengesakan Allah SWT."
+            },
+            {
+                id: 3,
+                category: "Ilmu Tajwid",
+                arabic: "مِنْ شَرِّ مَا خَلَقَ",
+                question: "Pada lafaz (مِنْ شَرِّ) dalam QS. Al-Falaq ayat 2 di atas, hukum bacaan Nun Sukun (نْ) bertemu huruf Syin (ش) adalah...",
+                options: [
+                    "Idzhar Halqi",
+                    "Idgham Bighunnah",
+                    "Ikhfa Haqiqi",
+                    "Iqlab",
+                    "Idgham Bilaghunnah"
+                ],
+                correctIndex: 2,
+                explanation: "Huruf Syin (ش) termasuk huruf Ikhfa Haqiqi, sehingga Nun Sukun yang bertemu dengannya dibaca samar dengan dengung (ghunnah)."
+            },
+            {
+                id: 4,
+                category: "Ayat Al-Qur'an",
+                arabic: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                question: "Terjemahan yang tepat dari ayat QS. Al-Insyirah ayat 6 di atas adalah...",
+                options: [
+                    "Sesungguhnya bersama kesulitan ada kemudahan",
+                    "Sesungguhnya Allah beserta orang-orang yang sabar",
+                    "Maka nikmat Tuhanmu manakah yang kamu dustakan",
+                    "Sesungguhnya manusia berada dalam kerugian",
+                    "Cukuplah Allah menjadi penolong kami"
+                ],
+                correctIndex: 0,
+                explanation: "QS. Al-Insyirah ayat 6 berbunyi 'Inna ma'al-'usri yusra' yang artinya 'Sesungguhnya bersama kesulitan ada kemudahan'."
+            },
+            {
+                id: 5,
+                category: "Ulumul Qur'an",
+                arabic: null,
+                question: "Surah terpanjang dalam mushaf Al-Qur'an yang terdiri dari 286 ayat adalah...",
+                options: [
+                    "QS. Ali 'Imran",
+                    "QS. An-Nisa'",
+                    "QS. Al-Baqarah",
+                    "QS. Al-Ma'idah",
+                    "QS. Al-A'raf"
+                ],
+                correctIndex: 2,
+                explanation: "QS. Al-Baqarah adalah surah terpanjang dalam Al-Qur'an dengan jumlah 286 ayat dan memuat banyak hukum serta prinsip kehidupan."
+            },
+            {
+                id: 6,
+                category: "Akhlak & Ayat Pilihan",
+                arabic: "وَلَا تَقْرَبُوا الزِّنَا ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا",
+                question: "Dalam QS. Al-Isra' ayat 32 di atas, redaksi 'Laa taqrabuu' (janganlah kamu mendekati) mengandung makna...",
+                options: [
+                    "Boleh melihat asal tidak berbuat zina",
+                    "Larangan keras terhadap perbuatan zina sekaligus seluruh jalan dan pemicunya",
+                    "Anjuran menjauhi pergaulan masyarakat",
+                    "Kewajiban berpuasa sunnah setiap hari",
+                    "Hukuman bagi yang berprasangka buruk"
+                ],
+                correctIndex: 1,
+                explanation: "Larangan 'mendekati zina' bermakna menutup segala pintu, tontonan, dan pergaulan yang dapat menyeret manusia ke dalam perbuatan zina."
+            },
+            {
+                id: 7,
+                category: "Ilmu Tajwid",
+                arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ",
+                question: "Ketika berhenti (waqaf) pada kata (أَحَدٌ) di akhir ayat pertama QS. Al-Ikhlas, pantulan huruf Dal (د) disebut...",
+                options: [
+                    "Qalqalah Sughra",
+                    "Qalqalah Kubra",
+                    "Mad 'Aridh Lissukun",
+                    "Idgham Mutamatsilain",
+                    "Ra Tafkhim"
+                ],
+                correctIndex: 1,
+                explanation: "Huruf Qalqalah yang berada di akhir kalimat saat waqaf dan dimatikan secara 'aridh dibaca memantul kuat dan disebut Qalqalah Kubra."
+            },
+            {
+                id: 8,
+                category: "Aqidah Islam",
+                arabic: null,
+                question: "Malaikat yang bertugas menyampaikan wahyu kepada para nabi dan rasul serta disebut Ruhul Amin dalam Al-Qur'an adalah...",
+                options: [
+                    "Malaikat Mikail",
+                    "Malaikat Israfil",
+                    "Malaikat Jibril",
+                    "Malaikat Malik",
+                    "Malaikat Raqib"
+                ],
+                correctIndex: 2,
+                explanation: "Malaikat Jibril AS bertugas menyampaikan wahyu Allah SWT kepada para nabi dan rasul."
+            },
+            {
+                id: 9,
+                category: "Ayat Al-Qur'an",
+                arabic: "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ",
+                question: "Ayat berulang yang mengingatkan nikmat Allah bagi jin dan manusia sebanyak 31 kali terdapat dalam surah...",
+                options: [
+                    "QS. Al-Waqi'ah",
+                    "QS. Ar-Rahman",
+                    "QS. Al-Mulk",
+                    "QS. Al-Qiyamah",
+                    "QS. Abasa"
+                ],
+                correctIndex: 1,
+                explanation: "Ayat 'Fabi-ayyi aalaa-i rabbikumaa tukadzdzibaan' merupakan ciri khas yang berulang 31 kali dalam QS. Ar-Rahman."
+            },
+            {
+                id: 10,
+                category: "Fiqih Ibadah",
+                arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+                question: "Berdasarkan akhir QS. Al-Baqarah ayat 183 (لَعَلَّكُمْ تَتَّقُونَ), hikmah utama ibadah puasa adalah membentuk pribadi yang...",
+                options: [
+                    "Sehat jasmani saja",
+                    "Sabar menghadapi musibah",
+                    "Bertakwa kepada Allah SWT",
+                    "Gemar bersedekah di hari Jumat",
+                    "Cepat menghafal Al-Qur'an"
+                ],
+                correctIndex: 2,
+                explanation: "Lafaz 'La'allakum tattaquun' berarti 'agar kamu bertakwa', yaitu menjaga diri dari murka Allah dengan menjalankan perintah dan menjauhi larangan-Nya."
+            },
+            {
+                id: 11,
+                category: "Sejarah Islam",
+                arabic: null,
+                question: "Khalifah yang menetapkan peristiwa hijrah Nabi Muhammad SAW ke Madinah sebagai awal kalender tahun Hijriyah adalah...",
+                options: [
+                    "Abu Bakar Ash-Shiddiq RA",
+                    "Umar bin Khattab RA",
+                    "Utsman bin Affan RA",
+                    "Ali bin Abi Thalib RA",
+                    "Mu'awiyah bin Abi Sufyan RA"
+                ],
+                correctIndex: 1,
+                explanation: "Penanggalan Hijriyah ditetapkan pada masa Khalifah Umar bin Khattab RA setelah bermusyawarah dengan para sahabat senior."
+            },
+            {
+                id: 12,
+                category: "Ulumul Qur'an",
+                arabic: null,
+                question: "Surah dalam Al-Qur'an yang tidak diawali dengan bacaan Basmalah di awal surahnya adalah...",
+                options: [
+                    "QS. Al-Anfal",
+                    "QS. At-Taubah",
+                    "QS. Al-Kahfi",
+                    "QS. Ibrahim",
+                    "QS. Al-Fath"
+                ],
+                correctIndex: 1,
+                explanation: "QS. At-Taubah tidak diawali Basmalah karena turun dengan nuansa ketegasan pemutusan perjanjian terhadap pihak yang melanggar janji."
+            },
+            {
+                id: 13,
+                category: "Asmaul Husna",
+                arabic: "هُوَ اللَّهُ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ",
+                question: "Makna Asmaul Husna Al-Quddus (الْقُدُّوسُ) dalam QS. Al-Hasyr ayat 23 di atas adalah...",
+                options: [
+                    "Yang Maha Merajai",
+                    "Yang Maha Memberi Keselamatan",
+                    "Yang Maha Suci dari segala aib dan kekurangan",
+                    "Yang Maha Mengawasi",
+                    "Yang Maha Bijaksana"
+                ],
+                correctIndex: 2,
+                explanation: "Al-Quddus bermakna Maha Suci dan bersih dari segala sifat kekurangan maupun penyerupaan dengan makhluk."
+            },
+            {
+                id: 14,
+                category: "Fiqih Zakat",
+                arabic: "إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا...",
+                question: "Dalam 8 asnaf penerima zakat (QS. At-Taubah: 60), orang yang baru masuk Islam dan dikuatkan hatinya disebut...",
+                options: [
+                    "Gharim",
+                    "Riqab",
+                    "Muallaf",
+                    "Ibnu Sabil",
+                    "Amil"
+                ],
+                correctIndex: 2,
+                explanation: "Muallaf termasuk mustahik zakat agar iman dan keislamannya semakin kokoh serta terjalin ukhuwah."
+            },
+            {
+                id: 15,
+                category: "Ayat Al-Qur'an",
+                arabic: "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+                question: "Ayat penutup QS. Al-Kafirun ayat 6 di atas menegaskan prinsip dalam bermasyarakat yaitu...",
+                options: [
+                    "Toleransi antarumat beragama dengan tetap menjaga kemurnian akidah",
+                    "Menyamakan seluruh ajaran agama",
+                    "Melarang berdakwah secara terbuka",
+                    "Mengutamakan kepentingan golongan sendiri",
+                    "Membatasi interaksi sosial lintas budaya"
+                ],
+                correctIndex: 0,
+                explanation: "QS. Al-Kafirun mengajarkan sikap saling menghormati dalam kehidupan sosial tanpa mencampuradukkan keyakinan akidah dan ibadah."
+            },
+            {
+                id: 16,
+                category: "Aqidah Islam",
+                arabic: null,
+                question: "Di antara para nabi dan rasul berikut, yang BUKAN termasuk Rasul Ulul Azmi adalah...",
+                options: [
+                    "Nabi Nuh AS",
+                    "Nabi Ibrahim AS",
+                    "Nabi Sulaiman AS",
+                    "Nabi Isa AS",
+                    "Nabi Musa AS"
+                ],
+                correctIndex: 2,
+                explanation: "Lima Rasul Ulul Azmi adalah Nuh AS, Ibrahim AS, Musa AS, Isa AS, dan Muhammad SAW. Nabi Sulaiman AS tidak termasuk di dalamnya."
+            },
+            {
+                id: 17,
+                category: "Hadits & Sunnah",
+                arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+                question: "Potongan hadits riwayat Bukhari dan Muslim di atas menekankan bahwa nilai suatu amal perbuatan sangat ditentukan oleh...",
+                options: [
+                    "Jumlah harta yang diinfakkan",
+                    "Niat yang tulus karena Allah SWT",
+                    "Pujian dan pengakuan manusia",
+                    "Lamanya waktu ibadah",
+                    "Tempat pelaksanaan ibadah"
+                ],
+                correctIndex: 1,
+                explanation: "Hadits 'Innamal a'maalu binniyyaat' menegaskan bahwa niat menjadi fondasi sah dan bernilainya setiap amal."
+            },
+            {
+                id: 18,
+                category: "Ayat Al-Qur'an",
+                arabic: "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",
+                question: "Berdasarkan QS. Al-Anbiya' ayat 107 di atas, risalah Nabi Muhammad SAW diutus sebagai...",
+                options: [
+                    "Pemimpin suku di Makkah saja",
+                    "Rahmat (kasih sayang) bagi seluruh alam semesta",
+                    "Hakim tunggal perkara duniawi",
+                    "Penguasa ekonomi kawasan",
+                    "Penyampai berita masa lalu saja"
+                ],
+                correctIndex: 1,
+                explanation: "Nabi Muhammad SAW diutus sebagai 'rahmatan lil 'alamin', membawa rahmat, keadilan, dan kemaslahatan bagi seluruh alam."
+            },
+            {
+                id: 19,
+                category: "Fiqih Ibadah",
+                arabic: null,
+                question: "Rukun haji paling utama yang apabila tidak dikerjakan menyebabkan ibadah haji tidak sah adalah...",
+                options: [
+                    "Thawaf Qudum",
+                    "Sa'i",
+                    "Wukuf di Padang Arafah",
+                    "Tahallul Awal",
+                    "Melempar Jumrah Aqabah"
+                ],
+                correctIndex: 2,
+                explanation: "Wukuf di Arafah pada 9 Dzulhijjah merupakan rukun haji paling pokok sebagaimana sabda Nabi SAW: 'Al-Hajju Arafah'."
+            },
+            {
+                id: 20,
+                category: "Al-Qur'an & Doa",
+                arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+                question: "Doa memohon kebaikan dunia, kebaikan akhirat, dan perlindungan dari siksa neraka di atas tercantum pada...",
+                options: [
+                    "QS. Al-Baqarah ayat 201",
+                    "QS. Al-Baqarah ayat 255",
+                    "QS. Ali 'Imran ayat 8",
+                    "QS. Al-Mukminun ayat 118",
+                    "QS. Al-Hasyr ayat 10"
+                ],
+                correctIndex: 0,
+                explanation: "Doa sapu jagat tersebut tercantum dalam QS. Al-Baqarah ayat 201 dan sangat dianjurkan untuk sering dibaca."
+            }
+        ];
+
+        // State Utama Aplikasi
+        const state = {
+            currentStep: 1,
+            selectedTitle: "Dakwah Akademik Islam",
+            participantName: "",
+            participantId: "",
+            orderMode: "sequential",
+            questions: [],
+            currentIndex: 0,
+            userAnswers: [],
+            flagged: [],
+            timeRemaining: 20 * 60,
+            timerInterval: null,
+            startTime: null
+        };
+
+        // Referensi Elemen DOM
+        const screens = {
+            1: document.getElementById('welcome-screen'),
+            2: document.getElementById('guide-screen'),
+            3: document.getElementById('quiz-screen'),
+            4: document.getElementById('result-screen')
+        };
+
+        const headerMainTitle = document.getElementById('header-main-title');
+        const heroMainTitle = document.getElementById('hero-main-title');
+        const guideMainTitle = document.getElementById('guide-main-title');
+        const quizActiveTitle = document.getElementById('quiz-active-title');
+        const resultActiveTitle = document.getElementById('result-active-title');
+        const headerUserInfo = document.getElementById('header-user-info');
+        const displayHeaderName = document.getElementById('display-header-name');
+
+        // Memperbarui judul di seluruh bagian halaman secara langsung
+        function applyTitleEverywhere(titleText) {
+            state.selectedTitle = titleText;
+            document.title = `Kuis Interaktif ${titleText}`;
+            if (headerMainTitle) headerMainTitle.textContent = titleText;
+            if (heroMainTitle) heroMainTitle.textContent = titleText;
+            if (guideMainTitle) guideMainTitle.textContent = titleText;
+            if (quizActiveTitle) quizActiveTitle.textContent = titleText;
+            if (resultActiveTitle) resultActiveTitle.textContent = titleText;
+        }
+
+        // Memperbarui tampilan stepper 4 langkah
+        function updateStepper(stepNum) {
+            for (let i = 1; i <= 4; i++) {
+                const pill = document.getElementById(`step-pill-${i}`);
+                if (!pill) continue;
+                const badge = pill.querySelector('span:first-child');
+
+                pill.className = 'step-pill flex items-center gap-2 px-3 py-2 rounded-xl border transition ';
+                if (badge) {
+                    badge.className = 'w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0 ';
+                }
+
+                if (i === stepNum) {
+                    pill.classList.add('border-emerald-700', 'bg-emerald-700', 'text-white', 'font-bold', 'shadow-2xs');
+                    if (badge) badge.classList.add('bg-white/25', 'text-white');
+                } else if (i < stepNum) {
+                    pill.classList.add('border-emerald-200', 'bg-emerald-50', 'text-emerald-900', 'font-semibold');
+                    if (badge) badge.classList.add('bg-emerald-700', 'text-white');
+                } else {
+                    pill.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-500', 'font-semibold');
+                    if (badge) badge.classList.add('bg-slate-200', 'text-slate-700');
+                }
+            }
+        }
+
+        // Berpindah antar halaman (1 s.d. 4)
+        function goToStep(stepNum) {
+            state.currentStep = stepNum;
+            Object.keys(screens).forEach(k => screens[k].classList.add('hidden'));
+            if (screens[stepNum]) {
+                screens[stepNum].classList.remove('hidden');
+            }
+
+            if (stepNum === 1) {
+                stopVoiceGuide(true);
+            } else if (stepNum === 2) {
+                const badgeEl = document.getElementById('guide-participant-badge');
+                if (badgeEl) {
+                    badgeEl.textContent = state.participantId
+                        ? `Peserta: ${state.participantName} (${state.participantId})`
+                        : `Peserta: ${state.participantName || '-'}`;
+                }
+                replayGuideAnimation();
+                updateVoiceAvailabilityStatus();
+            }
+
+            updateStepper(stepNum);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Pemilih 3 Opsi Judul
+        document.querySelectorAll('.title-opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosenTitle = btn.dataset.titleOption;
+                applyTitleEverywhere(chosenTitle);
+
+                document.querySelectorAll('.title-opt-btn').forEach(b => {
+                    b.classList.remove('bg-emerald-700', 'text-white', 'border-emerald-700', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:border-emerald-400');
+                    const sub = b.querySelector('span');
+                    if (sub) {
+                        sub.classList.remove('opacity-85');
+                        sub.classList.add('text-emerald-700');
+                    }
+                });
+
+                btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:border-emerald-400');
+                btn.classList.add('bg-emerald-700', 'text-white', 'border-emerald-700', 'shadow-sm');
+                const activeSub = btn.querySelector('span');
+                if (activeSub) {
+                    activeSub.classList.remove('text-emerald-700');
+                    activeSub.classList.add('opacity-85');
+                }
+            });
+        });
+
+        // Submit Halaman 1 -> Halaman 2 (Petunjuk)
+        document.getElementById('start-quiz-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('participant-name').value.trim();
+            const idVal = document.getElementById('participant-id').value.trim();
+            const orderVal = document.getElementById('quiz-order').value;
+
+            if (!nameVal) return;
+
+            state.participantName = nameVal;
+            state.participantId = idVal;
+            state.orderMode = orderVal;
+
+            goToStep(2);
+        });
+
+        // Tombol Kembali ke Identitas (Halaman 2 -> Halaman 1)
+        document.getElementById('btn-back-to-identity').addEventListener('click', () => {
+            goToStep(1);
+        });
+
+        // Tombol Mulai Kerjakan Soal (Halaman 2 -> Halaman 3)
+        document.getElementById('btn-start-quiz').addEventListener('click', () => {
+            const autoStop = document.getElementById('voice-auto-stop');
+            if (!autoStop || autoStop.checked) {
+                stopVoiceGuide(true);
+            }
+            startQuizSession(state.orderMode === 'random');
+        });
+
+        // Memutar ulang animasi kartu petunjuk
+        function replayGuideAnimation() {
+            document.querySelectorAll('.guide-card').forEach(card => {
+                card.style.animation = 'none';
+                void card.offsetWidth;
+                card.style.animation = '';
+            });
+        }
+
+        // Memulai sesi pengerjaan soal
+        function startQuizSession(shuffle = false) {
+            const list = JSON.parse(JSON.stringify(masterQuestions));
+            if (shuffle) {
+                for (let i = list.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [list[i], list[j]] = [list[j], list[i]];
+                }
+            }
+
+            state.questions = list;
+            state.currentIndex = 0;
+            state.userAnswers = new Array(list.length).fill(null);
+            state.flagged = new Array(list.length).fill(false);
+            state.timeRemaining = 20 * 60;
+            state.startTime = Date.now();
+
+            const participantLabel = state.participantId
+                ? `${state.participantName} (${state.participantId})`
+                : state.participantName;
+
+            displayHeaderName.textContent = participantLabel;
+            document.getElementById('quiz-participant-label').textContent = participantLabel;
+            headerUserInfo.classList.remove('hidden');
+            headerUserInfo.classList.add('flex');
+
+            applyTitleEverywhere(state.selectedTitle);
+            goToStep(3);
+
+            renderNavGrid();
+            renderQuestion();
+            startTimer();
+        }
+
+        // Timer Hitung Mundur 20 Menit
+        function startTimer() {
+            clearInterval(state.timerInterval);
+            renderTimerDisplay();
+
+            state.timerInterval = setInterval(() => {
+                state.timeRemaining--;
+                renderTimerDisplay();
+
+                if (state.timeRemaining <= 0) {
+                    clearInterval(state.timerInterval);
+                    const timeoutModal = document.getElementById('timeout-modal');
+                    timeoutModal.classList.remove('hidden');
+                    timeoutModal.classList.add('flex');
+                }
+            }, 1000);
+        }
+
+        function renderTimerDisplay() {
+            const mins = Math.floor(state.timeRemaining / 60);
+            const secs = state.timeRemaining % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // Render Grid Navigasi 20 Nomor Soal & Progress Bar
+        function renderNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = '';
+
+            state.questions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                btn.className = 'h-10 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center border';
+
+                if (idx === state.currentIndex) {
+                    btn.classList.add('border-2', 'border-emerald-700', 'ring-2', 'ring-emerald-600/20');
+                } else {
+                    btn.classList.add('border-transparent');
+                }
+
+                if (state.flagged[idx]) {
+                    btn.classList.add('bg-amber-400', 'text-emerald-950');
+                } else if (state.userAnswers[idx] !== null) {
+                    btn.classList.add('bg-emerald-600', 'text-white');
+                } else {
+                    btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                }
+
+                btn.addEventListener('click', () => {
+                    state.currentIndex = idx;
+                    renderQuestion();
+                    renderNavGrid();
+                });
+
+                grid.appendChild(btn);
+            });
+
+            const answeredCount = state.userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count').textContent = answeredCount;
+            document.getElementById('progress-bar').style.width = `${(answeredCount / state.questions.length) * 100}%`;
+        }
+
+        // Render Pertanyaan & Pilihan Ganda A - E
+        function renderQuestion() {
+            const q = state.questions[state.currentIndex];
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            document.getElementById('current-question-num').textContent = state.currentIndex + 1;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            const arabicBox = document.getElementById('arabic-container');
+            const arabicText = document.getElementById('question-arabic');
+            if (q.arabic) {
+                arabicText.textContent = q.arabic;
+                arabicBox.classList.remove('hidden');
+            } else {
+                arabicBox.classList.add('hidden');
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, optIdx) => {
+                const selected = state.userAnswers[state.currentIndex] === optIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3.5 group ${
+                    selected
+                        ? 'border-emerald-600 bg-emerald-50/90 shadow-2xs'
+                        : 'border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/30 bg-white'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center font-bold text-sm transition ${
+                        selected
+                            ? 'bg-emerald-700 text-white'
+                            : 'bg-slate-100 text-slate-700 group-hover:bg-emerald-100 group-hover:text-emerald-800'
+                    }">${letters[optIdx]}</span>
+                    <span class="text-sm sm:text-base pt-1 ${selected ? 'text-emerald-950 font-bold' : 'text-slate-700 font-medium'}">${optText}</span>
+                `;
+
+                btn.addEventListener('click', () => {
+                    state.userAnswers[state.currentIndex] = optIdx;
+                    renderQuestion();
+                    renderNavGrid();
+                });
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Status tombol Ragu-ragu
+            const btnFlag = document.getElementById('btn-flag');
+            const btnFlagText = document.getElementById('btn-flag-text');
+            if (state.flagged[state.currentIndex]) {
+                btnFlag.classList.remove('bg-amber-50', 'text-amber-900');
+                btnFlag.classList.add('bg-amber-400', 'text-emerald-950');
+                btnFlagText.textContent = 'Ditandai Ragu';
+            } else {
+                btnFlag.classList.add('bg-amber-50', 'text-amber-900');
+                btnFlag.classList.remove('bg-amber-400', 'text-emerald-950');
+                btnFlagText.textContent = 'Ragu-ragu';
+            }
+
+            // Tombol Sebelumnya, Selanjutnya, Selesai
+            document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+            const btnNext = document.getElementById('btn-next');
+            const btnFinishMain = document.getElementById('btn-finish-main');
+
+            if (state.currentIndex === state.questions.length - 1) {
+                btnNext.classList.add('hidden');
+                btnFinishMain.classList.remove('hidden');
+                btnFinishMain.classList.add('flex');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnFinishMain.classList.add('hidden');
+                btnFinishMain.classList.remove('flex');
+            }
+        }
+
+        // Kontrol Navigasi Soal
+        document.getElementById('btn-prev').addEventListener('click', () => {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+                renderNavGrid();
+            }
+        });
+
+        document.getElementById('btn-next').addEventListener('click', () => {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+                renderNavGrid();
+            }
+        });
+
+        document.getElementById('btn-flag').addEventListener('click', () => {
+            state.flagged[state.currentIndex] = !state.flagged[state.currentIndex];
+            renderQuestion();
+            renderNavGrid();
+        });
+
+        // Modal Konfirmasi Kumpulkan
+        function openConfirmModal() {
+            const unanswered = state.userAnswers.filter(a => a === null).length;
+            const flaggedCount = state.flagged.filter(Boolean).length;
+            let summary = `Anda telah menjawab <strong>${20 - unanswered} dari 20</strong> soal.`;
+            if (unanswered > 0) {
+                summary += ` Masih ada <strong class="text-rose-600">${unanswered} soal belum dijawab</strong>.`;
+            }
+            if (flaggedCount > 0) {
+                summary += ` Terdapat <strong class="text-amber-600">${flaggedCount} soal ragu-ragu</strong>.`;
+            }
+            document.getElementById('modal-summary-text').innerHTML = summary;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('btn-finish-main').addEventListener('click', openConfirmModal);
+        document.getElementById('btn-submit-sidebar').addEventListener('click', openConfirmModal);
+
+        document.getElementById('btn-cancel-submit').addEventListener('click', () => {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        document.getElementById('btn-confirm-submit').addEventListener('click', () => {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            finalizeQuiz();
+        });
+
+        document.getElementById('btn-timeout-ok').addEventListener('click', () => {
+            const modal = document.getElementById('timeout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            finalizeQuiz();
+        });
+
+        // Menghitung Skor & Menampilkan Halaman 4
+        function finalizeQuiz() {
+            clearInterval(state.timerInterval);
+
+            let correctCount = 0;
+            state.questions.forEach((q, idx) => {
+                if (state.userAnswers[idx] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = state.questions.length - correctCount;
+            const flaggedCount = state.flagged.filter(Boolean).length;
+            const answeredCount = state.userAnswers.filter(a => a !== null).length;
+            const score = correctCount * 5;
+
+            let predicate = "Maqbul";
+            if (score >= 90) predicate = "Mumtaz";
+            else if (score >= 75) predicate = "Jayyid Jiddan";
+            else if (score >= 60) predicate = "Jayyid";
+
+            applyTitleEverywhere(state.selectedTitle);
+            document.getElementById('result-participant-meta').textContent = state.participantId
+                ? `Peserta: ${state.participantName} • NIM/Kelas: ${state.participantId}`
+                : `Peserta: ${state.participantName}`;
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('score-predicate').textContent = predicate;
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+            document.getElementById('stat-flagged').textContent = flaggedCount;
+            document.getElementById('stat-answered').textContent = `${answeredCount}/${state.questions.length}`;
+
+            goToStep(4);
+            renderReviewList('all');
+        }
+
+        // Render Daftar Pembahasan Lengkap Tiap Soal
+        function renderReviewList(filter = 'all') {
+            const container = document.getElementById('review-list');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            state.questions.forEach((q, idx) => {
+                const userAns = state.userAnswers[idx];
+                const isCorrect = userAns === q.correctIndex;
+
+                if (filter === 'correct' && !isCorrect) return;
+                if (filter === 'wrong' && isCorrect) return;
+
+                const card = document.createElement('div');
+                card.className = `rounded-2xl border p-5 sm:p-6 transition ${
+                    isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'
+                }`;
+
+                const badge = isCorrect
+                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check"></i> Benar (+5)</span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800"><i class="fa-solid fa-circle-xmark"></i> ${userAns === null ? 'Belum Dijawab' : 'Salah'} (0)</span>`;
+
+                const arabicBlock = q.arabic
+                    ? `<div class="my-3 bg-white border border-emerald-100 rounded-xl p-3.5 text-center"><p class="arabic-text text-xl sm:text-2xl text-emerald-950">${q.arabic}</p></div>`
+                    : '';
+
+                const optionsHtml = q.options.map((opt, oIdx) => {
+                    let style = 'bg-white border-slate-200 text-slate-600';
+                    let mark = '';
+
+                    if (oIdx === q.correctIndex) {
+                        style = 'bg-emerald-100/90 border-emerald-500 text-emerald-950 font-bold';
+                        mark = '<i class="fa-solid fa-check text-emerald-700 ml-auto"></i>';
+                    } else if (oIdx === userAns && userAns !== q.correctIndex) {
+                        style = 'bg-rose-100/90 border-rose-400 text-rose-900 font-semibold';
+                        mark = '<i class="fa-solid fa-xmark text-rose-600 ml-auto"></i>';
+                    }
+
+                    return `
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl border text-xs sm:text-sm ${style}">
+                            <span class="font-bold">${letters[oIdx]}.</span>
+                            <span>${opt}</span>
+                            ${mark}
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-sm text-slate-800">Soal #${idx + 1}</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded bg-emerald-100/70 text-emerald-900 font-semibold">${q.category}</span>
+                        </div>
+                        ${badge}
+                    </div>
+                    ${arabicBlock}
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-4">${q.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                        ${optionsHtml}
+                    </div>
+                    <div class="bg-amber-50/90 border border-amber-200/90 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950">
+                        <span class="font-bold text-amber-900"><i class="fa-solid fa-lightbulb mr-1"></i> Pembahasan:</span>
+                        ${q.explanation}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            if (!container.innerHTML) {
+                container.innerHTML = `<p class="text-center text-slate-500 py-8 text-sm">Tidak ada soal pada kategori filter ini.</p>`;
+            }
+        }
+
+        // Filter Pembahasan
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-emerald-800', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-600');
+                btn.classList.add('bg-emerald-800', 'text-white');
+                renderReviewList(btn.dataset.filter);
+            });
+        });
+
+        // Tombol Ulangi Kuis & Kembali ke Halaman 1
+        document.getElementById('btn-retry-same').addEventListener('click', () => {
+            stopVoiceGuide(true);
+            startQuizSession(false);
+        });
+
+        document.getElementById('btn-retry-shuffle').addEventListener('click', () => {
+            stopVoiceGuide(true);
+            startQuizSession(true);
+        });
+
+        document.getElementById('btn-home').addEventListener('click', () => {
+            clearInterval(state.timerInterval);
+            headerUserInfo.classList.add('hidden');
+            headerUserInfo.classList.remove('flex');
+            goToStep(1);
+        });
+
+        // =========================================================
+        // SUARA PETUNJUK SOAL (WEB SPEECH API - id-ID)
+        // =========================================================
+        const spokenGuides = [
+            "Petunjuk pertama: Kerjakan 20 soal pilihan ganda A sampai E yang mencakup Al-Qur'an, tajwid, hadits, akidah, fiqih, dan sejarah Islam. Setiap soal bernilai 5 poin dengan total skor 100 poin.",
+            "Petunjuk kedua: Waktu pengerjaan kuis adalah 20 menit. Penghitung waktu berjalan otomatis dan jawaban otomatis terkumpul saat waktu habis.",
+            "Petunjuk ketiga: Gunakan tombol Ragu-ragu dan panel navigasi 20 nomor soal untuk melompat atau meninjau ulang jawaban sebelum dikumpulkan.",
+            "Petunjuk keempat: Setelah selesai, Anda langsung mendapatkan nilai skor 0 sampai 100, predikat Islami, serta pembahasan lengkap setiap soal."
+        ];
+
+        const hasSpeechAPI = typeof window !== 'undefined' &&
+            'speechSynthesis' in window &&
+            typeof SpeechSynthesisUtterance !== 'undefined';
+
+        const voiceCtrl = {
+            mode: 'idle', // 'idle' | 'sequence' | 'single' | 'paused'
+            stepIndex: null,
+            voice: null,
+            session: 0
+        };
+
+        const btnVoicePlay = document.getElementById('btn-voice-play');
+        const btnVoicePause = document.getElementById('btn-voice-pause');
+        const btnVoiceStop = document.getElementById('btn-voice-stop');
+        const iconVoicePause = document.getElementById('icon-voice-pause');
+        const textVoicePause = document.getElementById('text-voice-pause');
+        const voiceStatusText = document.getElementById('voice-status-text');
+
+        function findIndonesianVoice() {
+            if (!hasSpeechAPI) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+            return (
+                voices.find(v => v.lang && v.lang.toLowerCase() === 'id-id') ||
+                voices.find(v => v.lang && v.lang.toLowerCase().startsWith('id')) ||
+                voices.find(v => v.name && /indonesian|indonesia/i.test(v.name)) ||
+                null
+            );
+        }
+
+        function setVoiceStatus(msg, tone = 'info') {
+            const bar = document.getElementById('voice-status-bar');
+            if (!bar || !voiceStatusText) return;
+            voiceStatusText.textContent = msg;
+            bar.className = 'flex items-center gap-2 text-xs rounded-xl px-3 py-2 border transition-colors';
+            if (tone === 'warning') {
+                bar.classList.add('text-amber-950', 'bg-amber-50', 'border-amber-200');
+            } else if (tone === 'speaking') {
+                bar.classList.add('text-emerald-950', 'bg-emerald-100/80', 'border-emerald-300');
+            } else {
+                bar.classList.add('text-emerald-900', 'bg-emerald-50/80', 'border-emerald-100');
+            }
+        }
+
+        function highlightCard(index) {
+            document.querySelectorAll('.guide-card').forEach(card => {
+                card.classList.remove('guide-card-speaking');
+            });
+            if (typeof index === 'number') {
+                const target = document.getElementById(`guide-card-${index}`);
+                if (target) target.classList.add('guide-card-speaking');
+            }
+        }
+
+        function refreshVoiceButtons() {
+            if (!hasSpeechAPI) {
+                if (btnVoicePlay) btnVoicePlay.disabled = true;
+                if (btnVoicePause) btnVoicePause.disabled = true;
+                if (btnVoiceStop) btnVoiceStop.disabled = true;
+                document.querySelectorAll('.speak-single-btn').forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-40', 'cursor-not-allowed');
+                });
+                return;
+            }
+
+            const active = voiceCtrl.mode === 'sequence' || voiceCtrl.mode === 'single' || voiceCtrl.mode === 'paused';
+            if (btnVoicePlay) btnVoicePlay.disabled = false;
+            if (btnVoicePause) btnVoicePause.disabled = !active;
+            if (btnVoiceStop) btnVoiceStop.disabled = !active;
+
+            if (voiceCtrl.mode === 'paused') {
+                if (iconVoicePause) iconVoicePause.className = 'fa-solid fa-play';
+                if (textVoicePause) textVoicePause.textContent = 'Lanjutkan';
+            } else {
+                if (iconVoicePause) iconVoicePause.className = 'fa-solid fa-pause';
+                if (textVoicePause) textVoicePause.textContent = 'Jeda';
+            }
+        }
+
+        function updateVoiceAvailabilityStatus() {
+            if (!hasSpeechAPI) {
+                refreshVoiceButtons();
+                setVoiceStatus('Fitur suara petunjuk tidak tersedia pada peramban ini. Silakan baca petunjuk teks di bawah.', 'warning');
+                return;
+            }
+
+            voiceCtrl.voice = findIndonesianVoice();
+            refreshVoiceButtons();
+
+            if (voiceCtrl.mode === 'idle') {
+                if (voiceCtrl.voice) {
+                    setVoiceStatus(`Suara Bahasa Indonesia siap (${voiceCtrl.voice.name}). Klik "Putar Suara Petunjuk" atau "Dengar".`, 'info');
+                } else {
+                    setVoiceStatus('Suara petunjuk siap diputar (Bahasa Indonesia). Klik "Putar Suara Petunjuk" atau "Dengar".', 'info');
+                }
+            }
+        }
+
+        function stopVoiceGuide(silent = false) {
+            voiceCtrl.session += 1;
+            voiceCtrl.mode = 'idle';
+            voiceCtrl.stepIndex = null;
+            highlightCard(null);
+
+            if (hasSpeechAPI) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (_) {
+                    // Abaikan error pembersihan antrean suara
+                }
+            }
+
+            refreshVoiceButtons();
+            if (!silent) {
+                updateVoiceAvailabilityStatus();
+            }
+        }
+
+        function speakGuideStep(idx, isSequence, sessionId) {
+            if (!hasSpeechAPI || sessionId !== voiceCtrl.session) return;
+            if (idx < 0 || idx >= spokenGuides.length) {
+                stopVoiceGuide(true);
+                setVoiceStatus('Seluruh suara petunjuk telah selesai dibacakan.', 'info');
+                return;
+            }
+
+            voiceCtrl.mode = isSequence ? 'sequence' : 'single';
+            voiceCtrl.stepIndex = idx;
+            highlightCard(idx);
+            refreshVoiceButtons();
+
+            const utterance = new SpeechSynthesisUtterance(spokenGuides[idx]);
+            const chosen = voiceCtrl.voice || findIndonesianVoice();
+            if (chosen) {
+                utterance.voice = chosen;
+                utterance.lang = chosen.lang || 'id-ID';
+            } else {
+                utterance.lang = 'id-ID';
+            }
+            utterance.rate = 0.98;
+            utterance.pitch = 1.0;
+
+            utterance.onstart = () => {
+                if (sessionId !== voiceCtrl.session) return;
+                setVoiceStatus(
+                    isSequence
+                        ? `Membacakan suara Petunjuk ${idx + 1} dari ${spokenGuides.length}...`
+                        : `Membacakan suara Petunjuk ${idx + 1}...`,
+                    'speaking'
+                );
+            };
+
+            utterance.onend = () => {
+                if (sessionId !== voiceCtrl.session) return;
+                if (isSequence && voiceCtrl.mode === 'sequence') {
+                    speakGuideStep(idx + 1, true, sessionId);
+                } else {
+                    stopVoiceGuide(true);
+                    setVoiceStatus(`Selesai membacakan suara Petunjuk ${idx + 1}.`, 'info');
+                }
+            };
+
+            utterance.onerror = (ev) => {
+                if (sessionId !== voiceCtrl.session) return;
+                if (ev && ev.error === 'interrupted') return;
+                stopVoiceGuide(true);
+                setVoiceStatus('Suara tidak dapat diputar pada perangkat ini. Petunjuk teks tetap tampil jelas.', 'warning');
+            };
+
+            try {
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            } catch (_) {
+                stopVoiceGuide(true);
+                setVoiceStatus('Gagal memutar suara petunjuk. Silakan baca petunjuk tertulis.', 'warning');
+            }
+        }
+
+        if (btnVoicePlay) {
+            btnVoicePlay.addEventListener('click', () => {
+                if (!hasSpeechAPI) return;
+                voiceCtrl.session += 1;
+                speakGuideStep(0, true, voiceCtrl.session);
+            });
+        }
+
+        if (btnVoicePause) {
+            btnVoicePause.addEventListener('click', () => {
+                if (!hasSpeechAPI) return;
+                if (voiceCtrl.mode === 'sequence' || voiceCtrl.mode === 'single') {
+                    try {
+                        window.speechSynthesis.pause();
+                        voiceCtrl.mode = 'paused';
+                        refreshVoiceButtons();
+                        setVoiceStatus(`Suara dijeda pada Petunjuk ${(voiceCtrl.stepIndex ?? 0) + 1}.`, 'info');
+                    } catch (_) {
+                        stopVoiceGuide(false);
+                    }
+                } else if (voiceCtrl.mode === 'paused') {
+                    try {
+                        window.speechSynthesis.resume();
+                        voiceCtrl.mode = voiceCtrl.stepIndex !== null ? 'sequence' : 'single';
+                        refreshVoiceButtons();
+                        setVoiceStatus(`Melanjutkan suara Petunjuk ${(voiceCtrl.stepIndex ?? 0) + 1}...`, 'speaking');
+                    } catch (_) {
+                        speakGuideStep(voiceCtrl.stepIndex ?? 0, true, voiceCtrl.session);
+                    }
+                }
+            });
+        }
+
+        if (btnVoiceStop) {
+            btnVoiceStop.addEventListener('click', () => {
+                stopVoiceGuide(false);
+            });
+        }
+
+        document.querySelectorAll('.speak-single-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!hasSpeechAPI) return;
+                const idx = Number(btn.dataset.speakIndex);
+                if (Number.isNaN(idx)) return;
+                voiceCtrl.session += 1;
+                speakGuideStep(idx, false, voiceCtrl.session);
+            });
+        });
+
+        if (hasSpeechAPI && typeof window.speechSynthesis.addEventListener === 'function') {
+            window.speechSynthesis.addEventListener('voiceschanged', updateVoiceAvailabilityStatus);
+        }
+
+        window.addEventListener('beforeunload', () => {
+            stopVoiceGuide(true);
+        });
+
+        // Inisialisasi Awal Halaman 1
+        applyTitleEverywhere(state.selectedTitle);
+        updateStepper(1);
+        updateVoiceAvailabilityStatus();
+    </script>
+</body>
+</html>
